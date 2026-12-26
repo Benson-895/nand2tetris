@@ -1,0 +1,329 @@
+	push argument 1
+	pop  this 0
+	push argument 2
+	pop  this 1
+	push argument 3
+	pop  this 10
+	push argument 4
+	push 6
+	sub
+	pop  this 11
+	push argument 5
+	pop  this 12
+	push argument 6
+	push 6
+	sub
+	pop  this 13
+	push 0
+	pop  this 14
+call show 0
+	pop temp 0
+	push this
+	return
+
+	push this
+call Memory.deAlloc 1
+	pop temp 0
+	return
+
+	push true
+call Screen.setColor 1
+	pop temp 0
+call draw 0
+	pop temp 0
+	return
+
+	push false
+call Screen.setColor 1
+	pop temp 0
+call draw 0
+	pop temp 0
+	return
+
+	push this 0
+	push this 1
+	push this 0
+	push 5
+	add
+	push this 1
+	push 5
+	add
+call Screen.drawRectangle 4
+	pop temp 0
+	return
+
+	push this 0
+	return
+
+	push this 0
+	push 5
+	add
+	return
+
+	push argument 7
+	push this 0
+	sub
+	pop  this 2
+	push argument 8
+	push this 1
+	sub
+	pop  this 3
+	push this 2
+call Math.abs 1
+	pop  local 0
+	push this 3
+call Math.abs 1
+	pop  local 1
+	push local 0
+	push local 1
+	lt
+	pop  this 7
+	push this 7
+	push local 0
+	pop  local 2
+	push local 1
+	pop  local 0
+	push local 2
+	pop  local 1
+	push this 1
+	push argument 8
+	lt
+	pop  this 8
+	push this 0
+	push argument 7
+	lt
+	pop  this 9
+	push else
+	push this 0
+	push argument 7
+	lt
+	pop  this 8
+	push this 1
+	push argument 8
+	lt
+	pop  this 9
+	push 2
+	push local 1
+*
+	push local 0
+	sub
+	pop  this 4
+	push 2
+	push local 1
+*
+	pop  this 5
+	push 2
+	push local 1
+	push local 0
+	sub
+*
+	pop  this 6
+	return
+
+call hide 0
+	pop temp 0
+	push this 4
+	push 0
+	lt
+	push this 4
+	push this 5
+	add
+	pop  this 4
+	push else
+	push this 4
+	push this 6
+	add
+	pop  this 4
+	push this 9
+	push this 7
+	push this 0
+	push 4
+	add
+	pop  this 0
+	push else
+	push this 1
+	push 4
+	add
+	pop  this 1
+	push else
+	push this 7
+	push this 0
+	push 4
+	sub
+	pop  this 0
+	push else
+	push this 1
+	push 4
+	sub
+	pop  this 1
+	push this 8
+	push this 7
+	push this 1
+	push 4
+	add
+	pop  this 1
+	push else
+	push this 0
+	push 4
+	add
+	pop  this 0
+	push else
+	push this 7
+	push this 1
+	push 4
+	sub
+	pop  this 1
+	push else
+	push this 0
+	push 4
+	sub
+	pop  this 0
+	push this 0
+	push this 10
+	gt
+	not
+	push 1
+	pop  this 14
+	push this 10
+	pop  this 0
+	push this 0
+	push this 11
+	lt
+	not
+	push 2
+	pop  this 14
+	push this 11
+	pop  this 0
+	push this 1
+	push this 12
+	gt
+	not
+	push 3
+	pop  this 14
+	push this 12
+	pop  this 1
+	push this 1
+	push this 13
+	lt
+	not
+	push 4
+	pop  this 14
+	push this 13
+	pop  this 1
+call show 0
+	pop temp 0
+	push this 14
+	return
+
+	push this 2
+	push 10
+/
+	pop  local 5
+	push this 3
+	push 10
+/
+	pop  local 6
+	push argument 9
+	push 0
+	eq
+	push 10
+	pop  local 7
+	push else
+	push this 2
+	push 0
+	lt
+	not
+	push argument 9
+	push 1
+	eq
+	and
+	push this 2
+	push 0
+	lt
+	push argument 9
+	push 1
+	neg
+	eq
+	and
+	or
+	push 20
+	pop  local 7
+	push else
+	push 5
+	pop  local 7
+	push this 14
+	push 1
+	eq
+	push 506
+	pop  local 3
+	push local 6
+	push 50
+	neg
+*
+	push local 5
+/
+	pop  local 4
+	push this 1
+	push local 4
+	push local 7
+*
+	add
+	pop  local 4
+	push else
+	push this 14
+	push 2
+	eq
+	push 0
+	pop  local 3
+	push local 6
+	push 50
+*
+	push local 5
+/
+	pop  local 4
+	push this 1
+	push local 4
+	push local 7
+*
+	add
+	pop  local 4
+	push else
+	push this 14
+	push 3
+	eq
+	push 250
+	pop  local 4
+	push local 5
+	push 25
+	neg
+*
+	push local 6
+/
+	pop  local 3
+	push this 0
+	push local 3
+	push local 7
+*
+	add
+	pop  local 3
+	push else
+	push 0
+	pop  local 4
+	push local 5
+	push 25
+*
+	push local 6
+/
+	pop  local 3
+	push this 0
+	push local 3
+	push local 7
+*
+	add
+	pop  local 3
+	push local 3
+	push local 4
+call setDestination 2
+	pop temp 0
+	return
+

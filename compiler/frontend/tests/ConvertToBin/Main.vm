@@ -39,4 +39,43 @@ call Main.nextMask 1
 call Memory.poke 2
 	pop temp 0
 	push else
-[ERROR] : LINE 50 : EXPECTED SYMBOL '{'
+	push 8000
+	push local 2
+	add
+	push 0
+call Memory.poke 2
+	pop temp 0
+	push else
+	push false
+	pop  local 3
+	return
+
+	push local 1
+	push 0
+	eq
+	push 1
+	return
+
+	push else
+	push local 1
+	push 2
+*
+	return
+
+	push argument 4
+	push 0
+	gt
+	push argument 3
+	push local 0
+call Memory.poke 2
+	pop temp 0
+	push argument 4
+	push 1
+	sub
+	pop  argument 4
+	push argument 3
+	push 1
+	add
+	pop  argument 3
+	return
+

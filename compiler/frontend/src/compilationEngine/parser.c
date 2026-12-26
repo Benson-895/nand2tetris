@@ -10,6 +10,11 @@ static char* get_cstr(Engine *e)
 {
     size_t size = e->currentToken.size + 1;
     char* tmp = malloc(size);
+    if (!tmp) 
+    {
+        fprintf(e->out, "\033[33m" "[ERROR] : Failed to copy class name\n" "\033[0m");
+        return NULL;
+    }
     tmp[size - 1] = '\0';
     memcpy(tmp, e->currentToken.start, e->currentToken.size);
     return tmp;
@@ -298,6 +303,7 @@ static bool compile_if(Engine *e, SymTable *classT, SymTable *methodT)
     if (engine_check_keyword(e, "else"))
     {
         engine_push_token(e);
+        engine_advance(e);
        // '{' statements '}'
         if (!engine_expect_symbol(e, '{')) return false;
         if (!compile_statements(e, classT, methodT)) return false;
@@ -627,9 +633,10 @@ bool compile_class(Engine *e, SymTable *classT, SymTable *methodT)
         return false;
     }
     char *className = get_cstr(e);
+    if (!className) goto free;
     engine_advance(e);
 
-    if (!engine_expect_symbol(e, '{')) return false;
+    if (!engine_expect_symbol(e, '{')) goto free;
 
     SegmentCounter i = {0};
     Variable var = {.name=NULL, .nameSize=0,
@@ -641,7 +648,7 @@ bool compile_class(Engine *e, SymTable *classT, SymTable *methodT)
 
     // calss variable declarations
     while (engine_check_keyword(e, "static") || engine_check_keyword(e, "field"))
-        if (!compile_class_var_dec(e, classT, &var, &i)) return false;
+        if (!compile_class_var_dec(e, classT, &var, &i)) goto free;
 
 
 
@@ -651,12 +658,16 @@ bool compile_class(Engine *e, SymTable *classT, SymTable *methodT)
     while (engine_check_keyword(e, "constructor") ||
                 engine_check_keyword(e, "method")      ||
                 engine_check_keyword(e, "function"))
-        if(!compile_subroutine(e, classT, methodT, &var, &i)) return false;
+        if(!compile_subroutine(e, classT, methodT, &var, &i)) goto free;
 
 
 
-    if (!engine_expect_symbol(e, '}')) return false;
+    if (!engine_expect_symbol(e, '}')) goto free;
 
     free(className);
     return true;
+
+free:
+    free(className);
+    return false;
 }
