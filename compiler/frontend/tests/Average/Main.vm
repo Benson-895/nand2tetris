@@ -1,0 +1,34 @@
+	push  How many numbers? 
+call Keyboard.readInt 1
+	pop  local 1
+	push local 1
+call Array.new 1
+	pop  local 0
+	push 0
+	pop  local 2
+	push local 2
+	push local 1
+	lt
+	push local 2
+	push  Enter a number: 
+call Keyboard.readInt 1
+	pop  local 0
+	push local 3
+	push local 0
+	push local 2
+	add
+	pop  local 3
+	push local 2
+	push 1
+	add
+	pop  local 2
+	push  The average is 
+call Output.printString 1
+	pop temp 0
+	push local 3
+	push local 1
+/
+call Output.printInt 1
+	pop temp 0
+	return
+

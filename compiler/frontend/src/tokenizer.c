@@ -3,7 +3,7 @@
 #include <ctype.h>
 #include <string.h>
 
-#include "../tokenizer.h"
+#include "tokenizer.h"
 
 void init_Scanner(char *file, Scanner *sc)
 {
@@ -247,21 +247,21 @@ void print_token(Token *tk, FILE *outFile)
             break;
          case SYMBOL:
             if (tk->start[0] == '+')
-                fprintf(outFile, "add\n");
+                fprintf(outFile, "\tadd\n");
             else if (tk->start[0] == '-')
-                fprintf(outFile, "sub\n");
+                fprintf(outFile, "\tsub\n");
             else if (tk->start[0] == '=')
-                fprintf(outFile, "eq\n");
+                fprintf(outFile, "\teq\n");
             else if (tk->start[0] == '>')
-                fprintf(outFile, "gt\n");
+                fprintf(outFile, "\tgt\n");
             else if (tk->start[0] == '<')
-                fprintf(outFile, "lt\n");
+                fprintf(outFile, "\tlt\n");
             else if (tk->start[0] == '~')
-                fprintf(outFile, "not\n");
+                fprintf(outFile, "\tnot\n");
             else if (tk->start[0] == '|')
-                fprintf(outFile, "or\n");
+                fprintf(outFile, "\tor\n");
             else if (tk->start[0] == '&')
-                fprintf(outFile, "and\n");
+                fprintf(outFile, "\tand\n");
             else
                 fprintf(outFile, "%.*s\n", tk->size, tk->start);
             break;

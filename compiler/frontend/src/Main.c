@@ -23,19 +23,19 @@ int main(int argc, char *argv[])
     if (isJackFile == 1)
     {
         if (!process_file(argv[1], &engine, &classTable, &methodTable))
-            return 1;
+            goto exit;
     }
     else if (isJackFile == 0) // directory
     {
         if (!process_dir(argv[1], &engine, &classTable, &methodTable))
-             return 1;
+            goto exit;
     }
     else    // not a jack file or directory
     {
         fprintf(stderr, "[ERROR] : %s is not a jack file\n", argv[1]);
-        return 0;
-     }
+    }
 
+exit:
     delete_SymTable(&classTable);
     delete_SymTable(&methodTable);
     return 0;

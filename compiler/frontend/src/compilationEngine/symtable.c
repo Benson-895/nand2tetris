@@ -129,7 +129,7 @@ bool append(SymTable *syt, Variable *var, unsigned *i)
 
 int lookup_SymTable(SymTable *syt, char* varName, int nameSize)
 {
-    printf("\033[32m" "searching for ['%.*s']\n" "\033[0m", nameSize, varName);
+ //   printf("\033[32m" "searching for ['%.*s']\n" "\033[0m", nameSize, varName);
     if (!syt->variables || syt->count <= 0) return -1;
     for (size_t i = 0; i < syt->count; i++)
     {
@@ -156,16 +156,16 @@ bool lookup_and_print_var(SymTable *methodT, SymTable *classT,
     {
         fprintf(outfile, "%s %d\n", varKinds[methodT->variables[x].kind], 
                 methodT->variables[x].num);
-        printf("Method Table    -->");
-        printV(&methodT->variables[x]);
+//        printf("Method Table    -->");
+//        printV(&methodT->variables[x]);
         return true;
     }
     else if ((x = lookup_SymTable(classT, varName, nameSize)) != -1)
     {
         fprintf(outfile, "%s %d\n", varKinds[classT->variables[x].kind],
                 classT->variables[x].num);
-        printf("Class Table    -->");
-        printV(&classT->variables[x]);
+//        printf("Class Table    -->");
+//        printV(&classT->variables[x]);
         return true;
     }
        

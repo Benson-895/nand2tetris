@@ -3,9 +3,9 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
-#include "../analyzer.h"
-#include "../tokenizer.h"
-#include "../compilationEngine.h"
+#include "analyzer.h"
+#include "tokenizer.h"
+#include "compilationEngine.h"
 
 // checks if the file extension (if there is one) is '.jack'
 int check_if_jack_file(const char *jackFilePath)
@@ -14,16 +14,22 @@ int check_if_jack_file(const char *jackFilePath)
     if (ext != NULL )
     {
         if (strcmp(ext, ".jack") == 0) return 1;
-        else return -1; // not a jack file
+        char* tmp = ext;
+        tmp = strrchr(jackFilePath, '/');
+        if (tmp == NULL) return -1; // not a .jack file or 
     }
-    // dir
-    return 0;
+    // dir or not a jack file
+    return 0; // not a jack file
 }
 
 char* copy_file(const char *filePath)
 {
     FILE *file = fopen(filePath, "rb");
-    if (!file) { fprintf(stderr, "\033[31m" "[ERROR]" "\033[0m" ": COULD NOT LOAD FILE : %s\n", filePath); return NULL; }
+    if (!file)
+    { 
+        fprintf(stderr, "\033[31m" "[ERROR]" "\033[0m" ": COULD NOT LOAD FILE : %s\n", filePath); 
+        return NULL; 
+    }
     
 
     if (fseek(file, 0, SEEK_END) != 0) { goto terminate; }
@@ -131,7 +137,8 @@ bool process_dir(const char *jackFileDir, Engine *e,
     DIR *dir = opendir(jackFileDir);
     if (dir == NULL)
     {
-        fprintf(stderr, "[ERROR] : COULD NOT OPEN DIR %s\n", jackFileDir);
+        perror("opendir");
+        fprintf(stderr, "\033[33m" "[ERROR] : COULD NOT OPEN DIR %s\n" "\033[0m", jackFileDir);
         return false; 
     }
     printf("\33[34m" "[INFO]" "\033[0m" " : Parsing directory    : %s\n", jackFileDir);

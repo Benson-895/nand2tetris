@@ -11,12 +11,10 @@ void engine_advance(Engine *e)
     e->currentToken = next_token(&e->sc, e->intCheck);
 }
 
-// prints the current token and consumes the next one
-void engine_print_and_advance(Engine *e)
+void engine_push_token(Engine *e)
 {
-    fprintf(e->out, "push ");
+    fprintf(e->out, "\tpush ");
     print_token(&e->currentToken, e->out);
-    engine_advance(e);
 }
 
 static Token engine_peek_next_token(Engine *e)

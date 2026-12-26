@@ -75,7 +75,7 @@ typedef struct
 //      engine
 // ==================
 void engine_advance(Engine *e);
-void engine_print_and_advance(Engine *e);
+void engine_push_token(Engine *e);
 void engine_print_error(Engine *e, const char *msg);
 char engine_peek_next_char(Engine *e);
 bool engine_check_type(Engine *e, TokenType type);

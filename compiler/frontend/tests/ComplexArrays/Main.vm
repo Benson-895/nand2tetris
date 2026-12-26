@@ -1,0 +1,144 @@
+	push 10
+call Array.new 1
+	pop  local 0
+	push 5
+call Array.new 1
+	pop  local 1
+	push 1
+call Array.new 1
+	pop  local 2
+	push 3
+	push 2
+	pop  local 0
+	push 4
+	push 8
+	pop  local 0
+	push 5
+	push 4
+	pop  local 0
+	push local 0
+	push 3
+	push local 0
+	push 3
+	push 3
+	add
+	pop  local 1
+	push local 1
+	push local 0
+	push 3
+	push local 0
+	push local 0
+	push 5
+	push local 1
+	push 7
+	push local 0
+	push 3
+	sub
+	push 2
+call Main.double 1
+	sub
+	push 1
+	add
+*
+	pop  local 0
+	push 0
+	push null
+	pop  local 2
+	push local 2
+	push 0
+	pop  local 2
+	push  Test 1: expected result: 5; actual result: 
+call Output.printString 1
+	pop temp 0
+	push local 1
+	push 2
+call Output.printInt 1
+	pop temp 0
+call Output.println 0
+	pop temp 0
+	push  Test 2: expected result: 40; actual result: 
+call Output.printString 1
+	pop temp 0
+	push local 0
+	push 5
+call Output.printInt 1
+	pop temp 0
+call Output.println 0
+	pop temp 0
+	push  Test 3: expected result: 0; actual result: 
+call Output.printString 1
+	pop temp 0
+	push local 2
+call Output.printInt 1
+	pop temp 0
+call Output.println 0
+	pop temp 0
+	push null
+	pop  local 2
+	push local 2
+	push null
+	eq
+	push local 0
+	push 10
+call Main.fill 2
+	pop temp 0
+	push local 0
+	push 3
+	pop  local 2
+	push 1
+	push 33
+	pop  local 2
+	push local 0
+	push 7
+	pop  local 2
+	push 1
+	push 77
+	pop  local 2
+	push local 0
+	push 3
+	pop  local 1
+	push 1
+	push local 1
+	push 1
+	push local 2
+	push 1
+	add
+	pop  local 1
+	push  Test 4: expected result: 77; actual result: 
+call Output.printString 1
+	pop temp 0
+	push local 2
+	push 1
+call Output.printInt 1
+	pop temp 0
+call Output.println 0
+	pop temp 0
+	push  Test 5: expected result: 110; actual result: 
+call Output.printString 1
+	pop temp 0
+	push local 1
+	push 1
+call Output.printInt 1
+	pop temp 0
+call Output.println 0
+	pop temp 0
+	return
+
+	push local 0
+	push 2
+*
+	return
+
+	push argument 3
+	push 0
+	gt
+	push argument 3
+	push 1
+	sub
+	pop  argument 3
+	push argument 3
+	push 3
+call Array.new 1
+	pop  local 0
+	return
+

@@ -1,0 +1,240 @@
+	push argument 1
+	pop  this 0
+	push argument 2
+	pop  this 1
+	push argument 3
+	pop  this 2
+call draw 0
+	pop temp 0
+	push this
+	return
+
+	push this
+call Memory.deAlloc 1
+	pop temp 0
+	return
+
+	push true
+call Screen.setColor 1
+	pop temp 0
+	push this 0
+	push this 1
+	push this 0
+	push this 2
+	add
+	push this 1
+	push this 2
+	add
+call Screen.drawRectangle 4
+	pop temp 0
+	return
+
+	push false
+call Screen.setColor 1
+	pop temp 0
+	push this 0
+	push this 1
+	push this 0
+	push this 2
+	add
+	push this 1
+	push this 2
+	add
+call Screen.drawRectangle 4
+	pop temp 0
+	return
+
+	push this 1
+	push this 2
+	add
+	push 254
+	lt
+	push this 0
+	push this 2
+	add
+	push 510
+	lt
+	and
+call erase 0
+	pop temp 0
+	push this 2
+	push 2
+	add
+	pop  this 2
+call draw 0
+	pop temp 0
+	return
+
+	push this 2
+	push 2
+	gt
+call erase 0
+	pop temp 0
+	push this 2
+	push 2
+	sub
+	pop  this 2
+call draw 0
+	pop temp 0
+	return
+
+	push this 1
+	push 1
+	gt
+	push false
+call Screen.setColor 1
+	pop temp 0
+	push this 0
+	push this 1
+	push this 2
+	add
+	push 1
+	sub
+	push this 0
+	push this 2
+	add
+	push this 1
+	push this 2
+	add
+call Screen.drawRectangle 4
+	pop temp 0
+	push this 1
+	push 2
+	sub
+	pop  this 1
+	push true
+call Screen.setColor 1
+	pop temp 0
+	push this 0
+	push this 1
+	push this 0
+	push this 2
+	add
+	push this 1
+	push 1
+	add
+call Screen.drawRectangle 4
+	pop temp 0
+	return
+
+	push this 1
+	push this 2
+	add
+	push 254
+	lt
+	push false
+call Screen.setColor 1
+	pop temp 0
+	push this 0
+	push this 1
+	push this 0
+	push this 2
+	add
+	push this 1
+	push 1
+	add
+call Screen.drawRectangle 4
+	pop temp 0
+	push this 1
+	push 2
+	add
+	pop  this 1
+	push true
+call Screen.setColor 1
+	pop temp 0
+	push this 0
+	push this 1
+	push this 2
+	add
+	push 1
+	sub
+	push this 0
+	push this 2
+	add
+	push this 1
+	push this 2
+	add
+call Screen.drawRectangle 4
+	pop temp 0
+	return
+
+	push this 0
+	push 1
+	gt
+	push false
+call Screen.setColor 1
+	pop temp 0
+	push this 0
+	push this 2
+	add
+	push 1
+	sub
+	push this 1
+	push this 0
+	push this 2
+	add
+	push this 1
+	push this 2
+	add
+call Screen.drawRectangle 4
+	pop temp 0
+	push this 0
+	push 2
+	sub
+	pop  this 0
+	push true
+call Screen.setColor 1
+	pop temp 0
+	push this 0
+	push this 1
+	push this 0
+	push 1
+	add
+	push this 1
+	push this 2
+	add
+call Screen.drawRectangle 4
+	pop temp 0
+	return
+
+	push this 0
+	push this 2
+	add
+	push 510
+	lt
+	push false
+call Screen.setColor 1
+	pop temp 0
+	push this 0
+	push this 1
+	push this 0
+	push 1
+	add
+	push this 1
+	push this 2
+	add
+call Screen.drawRectangle 4
+	pop temp 0
+	push this 0
+	push 2
+	add
+	pop  this 0
+	push true
+call Screen.setColor 1
+	pop temp 0
+	push this 0
+	push this 2
+	add
+	push 1
+	sub
+	push this 1
+	push this 0
+	push this 2
+	add
+	push this 1
+	push this 2
+	add
+call Screen.drawRectangle 4
+	pop temp 0
+	return
+
