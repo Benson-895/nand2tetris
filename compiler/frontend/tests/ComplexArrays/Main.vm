@@ -134,7 +134,8 @@ function Main.double 0
 	push local 0
 	push constant 2
 *
-	push constatnt 0	return
+	push constatnt 0
+	return
 
 function Main.fill 0
 (WHILE-COND@L0)

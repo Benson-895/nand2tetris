@@ -394,10 +394,13 @@ static bool compile_do(Engine *e, SymTable *classT, SymTable *methodT)
  *
  * ------ VM -------
  *      compileExpression(s)
- *      'return'
  *  OR
  *      'push constant 0'
- *      'return'
+ * OR (in the case of a constructor where the jack code is 'return this'
+ *      'push pointer 0'
+ *
+ *      return
+ *
  */
 static bool compile_return(Engine *e, SymTable *classT, SymTable *methodT)
 {
@@ -407,10 +410,15 @@ static bool compile_return(Engine *e, SymTable *classT, SymTable *methodT)
 
     if (!engine_check_symbol(e, ';'))
     {
-        if (!compile_expression(e, classT, methodT))
+        if (engine_check_keyword(e, "this"))
+        {
+            fprintf(e->out, "\tpush pointer 0\n");
+            engine_advance(e);
+        }
+        else if (compile_expression(e, classT, methodT))
+            fprintf(e->out, "\tpush constatnt 0\n");
+        else 
             return false;
-            
-        fprintf(e->out, "\tpush constatnt 0");
     }
     if (!engine_expect_symbol(e, ';')) return false;
     fprintf(e->out, "\treturn\n\n");
@@ -522,6 +530,21 @@ static bool compile_subroutine_body(Engine *e, SymTable *classT, SymTable *metho
 
     fprintf(e->out, "function %s.%s %d\n", className, functionName, varCount);
 
+    /* in the case of a constructor the function name is 'new'
+     *
+     * this prints the VM code for allocating memory for an objects members 
+     * ('feild' and/or 'static')
+     *
+     *
+     */
+    if (strcmp(functionName, "new") == 0)
+    {
+        fprintf(e->out, "\tpush constant %d\n" 
+                "\tcall Memory.alloc 1\n"
+                "\tpop  pointer 0\n", 
+                i->thisi);
+    }
+
      if (!compile_statements(e, classT, methodT, lc)) return false;
 
    if (!engine_expect_symbol(e, '}')) return false;
@@ -587,13 +610,24 @@ static bool compile_parameter_list(Engine *e, SymTable *methodT,
 * ------- VM ---------
 * 'function className.subroutineName localVarCount'
 *       compileStatement(s)
-*   
+*
+* if the subroutine is a constructor
+* ------- VM ---------
+* 'function className.subroutineName localVarCount'
+*       push constant thisCount
+*       call Memory.alloc 1
+*       pop pointer 0
+*       compileStatement(s)
+*
+* the above code has been implemented in compile_subroutine_body 
+* because it has to be printed after 'function className.subroutineName localVarCount'
+* which can only be fully figured out after 'compile_var_dec' and before 'compile_statements'
+* all of which are in 'compile_subroutine_body'
 */
 static bool compile_subroutine(Engine *e, SymTable *classT, SymTable *methodT,
         Variable *var, SegmentCounter *i, LabelCounter *lc, 
         char* className)
 {
-
     engine_advance(e);
 
     // TODO: Make a function for checking the type

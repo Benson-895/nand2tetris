@@ -1,4 +1,7 @@
 function Square.new 0
+	push constant 3
+	call Memory.alloc 1
+	pop  pointer 0
 	push argument 1
 	pop  this 0
 	push argument 2
@@ -7,8 +10,8 @@ function Square.new 0
 	pop  this 2
 	call draw 0
 	pop  temp 0
-	push constant this
-	push constatnt 0	return
+	push pointer 0
+	return
 
 function Square.dispose 0
 	push constant this

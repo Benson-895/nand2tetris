@@ -74,7 +74,8 @@ function Main.nextMask 0
 	not
 	if-goto IF-COND2@L2
 	push constant 1
-	push constatnt 0	return
+	push constatnt 0
+	return
 
 	goto IF-END@L2
 (IF-COND2@L2)
@@ -82,7 +83,8 @@ function Main.nextMask 0
 	push local 1
 	push constant 2
 *
-	push constatnt 0	return
+	push constatnt 0
+	return
 
 (IF-END@L2)
 function Main.fillMemory 0

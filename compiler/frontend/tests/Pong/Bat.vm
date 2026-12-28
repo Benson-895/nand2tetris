@@ -1,4 +1,7 @@
 function Bat.new 0
+	push constant 5
+	call Memory.alloc 1
+	pop  pointer 0
 	push argument 1
 	pop  this 0
 	push argument 2
@@ -11,8 +14,8 @@ function Bat.new 0
 	pop  this 4
 	call show 0
 	pop  temp 0
-	push constant this
-	push constatnt 0	return
+	push pointer 0
+	return
 
 function Bat.dispose 0
 	push constant this
@@ -56,13 +59,15 @@ function Bat.setDirection 0
 
 function Bat.getLeft 0
 	push this 0
-	push constatnt 0	return
+	push constatnt 0
+	return
 
 function Bat.getRight 0
 	push this 0
 	push this 2
 	add
-	push constatnt 0	return
+	push constatnt 0
+	return
 
 function Bat.setWidth 0
 	call hide 0

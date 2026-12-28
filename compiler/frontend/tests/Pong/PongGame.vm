@@ -1,4 +1,7 @@
 function PongGame.new 0
+	push constant 7
+	call Memory.alloc 1
+	pop  pointer 0
 	call Screen.clearScreen 0
 	pop  temp 0
 	push constant 50
@@ -42,8 +45,8 @@ function PongGame.new 0
 	pop  this 2
 	push constant 0
 	pop  this 5
-	push constant this
-	push constatnt 0	return
+	push pointer 0
+	return
 
 function PongGame.dispose 0
 	call bat.dispose 0
@@ -62,7 +65,8 @@ function PongGame.newInstance 0
 
 function PongGame.getInstance 0
 	push static 0
-	push constatnt 0	return
+	push constatnt 0
+	return
 
 function PongGame.run 1
 (WHILE-COND@L0)
