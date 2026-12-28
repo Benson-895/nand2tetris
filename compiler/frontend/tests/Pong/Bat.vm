@@ -8,27 +8,27 @@
 	pop  this 3
 	push 2
 	pop  this 4
-call show 0
+	call show 0
 	pop temp 0
 	push this
 	return
 
 	push this
-call Memory.deAlloc 1
+	call Memory.deAlloc 1
 	pop temp 0
 	return
 
 	push true
-call Screen.setColor 1
+	call Screen.setColor 1
 	pop temp 0
-call draw 0
+	call draw 0
 	pop temp 0
 	return
 
 	push false
-call Screen.setColor 1
+	call Screen.setColor 1
 	pop temp 0
-call draw 0
+	call draw 0
 	pop temp 0
 	return
 
@@ -40,7 +40,7 @@ call draw 0
 	push this 1
 	push this 3
 	add
-call Screen.drawRectangle 4
+	call Screen.drawRectangle 4
 	pop temp 0
 	return
 
@@ -56,11 +56,11 @@ call Screen.drawRectangle 4
 	add
 	return
 
-call hide 0
+	call hide 0
 	pop temp 0
 	push argument 3
 	pop  this 2
-call show 0
+	call show 0
 	pop temp 0
 	return
 
@@ -68,7 +68,7 @@ call show 0
 	push 1
 	eq
 	not
-if-goto IF-COND2@L0
+	if-goto IF-COND2@L0
 	push this 0
 	push 4
 	sub
@@ -77,14 +77,14 @@ if-goto IF-COND2@L0
 	push 0
 	lt
 	not
-if-goto IF-COND2@L1
+	if-goto IF-COND2@L1
 	push 0
 	pop  this 0
 	goto IF-END@L1
 (IF-COND2@L1)
 (IF-END@L1)
 	push false
-call Screen.setColor 1
+	call Screen.setColor 1
 	pop temp 0
 	push this 0
 	push this 2
@@ -100,10 +100,10 @@ call Screen.setColor 1
 	push this 1
 	push this 3
 	add
-call Screen.drawRectangle 4
+	call Screen.drawRectangle 4
 	pop temp 0
 	push true
-call Screen.setColor 1
+	call Screen.setColor 1
 	pop temp 0
 	push this 0
 	push this 1
@@ -113,7 +113,7 @@ call Screen.setColor 1
 	push this 1
 	push this 3
 	add
-call Screen.drawRectangle 4
+	call Screen.drawRectangle 4
 	pop temp 0
 	goto IF-END@L0
 (IF-COND2@L0)
@@ -128,7 +128,7 @@ call Screen.drawRectangle 4
 	push 511
 	gt
 	not
-if-goto IF-COND2@L2
+	if-goto IF-COND2@L2
 	push 511
 	push this 2
 	sub
@@ -137,7 +137,7 @@ if-goto IF-COND2@L2
 (IF-COND2@L2)
 (IF-END@L2)
 	push false
-call Screen.setColor 1
+	call Screen.setColor 1
 	pop temp 0
 	push this 0
 	push 4
@@ -149,10 +149,10 @@ call Screen.setColor 1
 	push this 1
 	push this 3
 	add
-call Screen.drawRectangle 4
+	call Screen.drawRectangle 4
 	pop temp 0
 	push true
-call Screen.setColor 1
+	call Screen.setColor 1
 	pop temp 0
 	push this 0
 	push this 2
@@ -166,7 +166,7 @@ call Screen.setColor 1
 	push this 1
 	push this 3
 	add
-call Screen.drawRectangle 4
+	call Screen.drawRectangle 4
 	pop temp 0
 (IF-END@L0)
 	return

@@ -3,7 +3,7 @@
 	push 3
 *
 	add
-call Output.printInt 1
+	call Output.printInt 1
 	pop temp 0
 	return
 

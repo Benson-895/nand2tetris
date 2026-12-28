@@ -1,4 +1,4 @@
-call Screen.clearScreen 0
+	call Screen.clearScreen 0
 	pop temp 0
 	push 50
 	pop  this 6
@@ -6,7 +6,7 @@ call Screen.clearScreen 0
 	push 229
 	push this 6
 	push 7
-call Bat.new 4
+	call Bat.new 4
 	pop  this 0
 	push 253
 	push 222
@@ -14,24 +14,24 @@ call Bat.new 4
 	push 511
 	push 0
 	push 229
-call Ball.new 6
+	call Ball.new 6
 	pop  this 1
 	push 400
 	push 0
-call ball.setDestination 2
+	call ball.setDestination 2
 	pop temp 0
 	push 0
 	push 238
 	push 511
 	push 240
-call Screen.drawRectangle 4
+	call Screen.drawRectangle 4
 	pop temp 0
 	push 22
 	push 0
-call Output.moveCursor 2
+	call Output.moveCursor 2
 	pop temp 0
 	push  Score: 0
-call Output.printString 1
+	call Output.printString 1
 	pop temp 0
 	push false
 	pop  this 3
@@ -44,16 +44,16 @@ call Output.printString 1
 	push this
 	return
 
-call bat.dispose 0
+	call bat.dispose 0
 	pop temp 0
-call ball.dispose 0
+	call ball.dispose 0
 	pop temp 0
 	push this
-call Memory.deAlloc 1
+	call Memory.deAlloc 1
 	pop temp 0
 	return
 
-call PongGame.new 0
+	call PongGame.new 0
 	pop  static 0
 	return
 
@@ -74,14 +74,14 @@ call PongGame.new 0
 	and
 	not
 	if-goto WHILE-END@L1
-call Keyboard.keyPressed 0
+	call Keyboard.keyPressed 0
 	pop  local 0
-call bat.move 0
+	call bat.move 0
 	pop temp 0
-call moveBall 0
+	call moveBall 0
 	pop temp 0
 	push 50
-call Sys.wait 1
+	call Sys.wait 1
 	pop temp 0
 	goto WHILE-COND@L1
 (WHILE-END@L1)
@@ -89,9 +89,9 @@ call Sys.wait 1
 	push 130
 	eq
 	not
-if-goto IF-COND2@L0
+	if-goto IF-COND2@L0
 	push 1
-call bat.setDirection 1
+	call bat.setDirection 1
 	pop temp 0
 	goto IF-END@L0
 (IF-COND2@L0)
@@ -100,9 +100,9 @@ call bat.setDirection 1
 	push 132
 	eq
 	not
-if-goto IF-COND2@L1
+	if-goto IF-COND2@L1
 	push 2
-call bat.setDirection 1
+	call bat.setDirection 1
 	pop temp 0
 	goto IF-END@L1
 (IF-COND2@L1)
@@ -111,7 +111,7 @@ call bat.setDirection 1
 	push 140
 	eq
 	not
-if-goto IF-COND2@L2
+	if-goto IF-COND2@L2
 	push true
 	pop  this 3
 	goto IF-END@L2
@@ -129,14 +129,14 @@ if-goto IF-COND2@L2
 	and
 	not
 	if-goto WHILE-END@L2
-call Keyboard.keyPressed 0
+	call Keyboard.keyPressed 0
 	pop  local 0
-call bat.move 0
+	call bat.move 0
 	pop temp 0
-call moveBall 0
+	call moveBall 0
 	pop temp 0
 	push 50
-call Sys.wait 1
+	call Sys.wait 1
 	pop temp 0
 	goto WHILE-COND@L2
 (WHILE-END@L2)
@@ -144,20 +144,20 @@ call Sys.wait 1
 (WHILE-END@L0)
 	push this 3
 	not
-if-goto IF-COND2@L3
+	if-goto IF-COND2@L3
 	push 10
 	push 27
-call Output.moveCursor 2
+	call Output.moveCursor 2
 	pop temp 0
 	push  Game Over
-call Output.printString 1
+	call Output.printString 1
 	pop temp 0
 	goto IF-END@L3
 (IF-COND2@L3)
 (IF-END@L3)
 	return
 
-call ball.move 0
+	call ball.move 0
 	pop  this 2
 	push this 2
 	push 0
@@ -168,24 +168,24 @@ call ball.move 0
 	not
 	and
 	not
-if-goto IF-COND2@L4
+	if-goto IF-COND2@L4
 	push this 2
 	pop  this 5
 	push 0
 	pop  local 1
-call bat.getLeft 0
+	call bat.getLeft 0
 	pop  local 2
-call bat.getRight 0
+	call bat.getRight 0
 	pop  local 3
-call ball.getLeft 0
+	call ball.getLeft 0
 	pop  local 4
-call ball.getRight 0
+	call ball.getRight 0
 	pop  local 5
 	push this 2
 	push 4
 	eq
 	not
-if-goto IF-COND2@L5
+	if-goto IF-COND2@L5
 	push local 2
 	push local 5
 	gt
@@ -197,14 +197,14 @@ if-goto IF-COND2@L5
 	push this 3
 	not
 	not
-if-goto IF-COND2@L6
+	if-goto IF-COND2@L6
 	push local 5
 	push local 2
 	push 10
 	add
 	lt
 	not
-if-goto IF-COND2@L7
+	if-goto IF-COND2@L7
 	push 1
 	neg
 	pop  local 1
@@ -217,7 +217,7 @@ if-goto IF-COND2@L7
 	sub
 	gt
 	not
-if-goto IF-COND2@L8
+	if-goto IF-COND2@L8
 	push 1
 	pop  local 1
 	goto IF-END@L8
@@ -229,7 +229,7 @@ if-goto IF-COND2@L8
 	sub
 	pop  this 6
 	push this 6
-call bat.setWidth 1
+	call bat.setWidth 1
 	pop temp 0
 	push this 4
 	push 1
@@ -237,10 +237,10 @@ call bat.setWidth 1
 	pop  this 4
 	push 22
 	push 7
-call Output.moveCursor 2
+	call Output.moveCursor 2
 	pop temp 0
 	push this 4
-call Output.printInt 1
+	call Output.printInt 1
 	pop temp 0
 	goto IF-END@L6
 (IF-COND2@L6)
@@ -249,7 +249,7 @@ call Output.printInt 1
 (IF-COND2@L5)
 (IF-END@L5)
 	push local 1
-call ball.bounce 1
+	call ball.bounce 1
 	pop temp 0
 	goto IF-END@L4
 (IF-COND2@L4)

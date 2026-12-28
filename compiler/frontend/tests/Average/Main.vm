@@ -1,8 +1,8 @@
 	push  How many numbers? 
-call Keyboard.readInt 1
+	call Keyboard.readInt 1
 	pop  local 1
 	push local 1
-call Array.new 1
+	call Array.new 1
 	pop  local 0
 	push 0
 	pop  local 2
@@ -14,7 +14,7 @@ call Array.new 1
 	if-goto WHILE-END@L0
 	push local 2
 	push  Enter a number: 
-call Keyboard.readInt 1
+	call Keyboard.readInt 1
 	pop  local 0
 	push local 3
 	push local 0
@@ -28,12 +28,12 @@ call Keyboard.readInt 1
 	goto WHILE-COND@L0
 (WHILE-END@L0)
 	push  The average is 
-call Output.printString 1
+	call Output.printString 1
 	pop temp 0
 	push local 3
 	push local 1
 /
-call Output.printInt 1
+	call Output.printInt 1
 	pop temp 0
 	return
 

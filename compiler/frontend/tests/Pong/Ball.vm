@@ -16,27 +16,27 @@
 	pop  this 13
 	push 0
 	pop  this 14
-call show 0
+	call show 0
 	pop temp 0
 	push this
 	return
 
 	push this
-call Memory.deAlloc 1
+	call Memory.deAlloc 1
 	pop temp 0
 	return
 
 	push true
-call Screen.setColor 1
+	call Screen.setColor 1
 	pop temp 0
-call draw 0
+	call draw 0
 	pop temp 0
 	return
 
 	push false
-call Screen.setColor 1
+	call Screen.setColor 1
 	pop temp 0
-call draw 0
+	call draw 0
 	pop temp 0
 	return
 
@@ -48,7 +48,7 @@ call draw 0
 	push this 1
 	push 5
 	add
-call Screen.drawRectangle 4
+	call Screen.drawRectangle 4
 	pop temp 0
 	return
 
@@ -69,10 +69,10 @@ call Screen.drawRectangle 4
 	sub
 	pop  this 3
 	push this 2
-call Math.abs 1
+	call Math.abs 1
 	pop  local 0
 	push this 3
-call Math.abs 1
+	call Math.abs 1
 	pop  local 1
 	push local 0
 	push local 1
@@ -80,7 +80,7 @@ call Math.abs 1
 	pop  this 7
 	push this 7
 	not
-if-goto IF-COND2@L0
+	if-goto IF-COND2@L0
 	push local 0
 	pop  local 2
 	push local 1
@@ -125,13 +125,13 @@ if-goto IF-COND2@L0
 	pop  this 6
 	return
 
-call hide 0
+	call hide 0
 	pop temp 0
 	push this 4
 	push 0
 	lt
 	not
-if-goto IF-COND2@L1
+	if-goto IF-COND2@L1
 	push this 4
 	push this 5
 	add
@@ -145,10 +145,10 @@ if-goto IF-COND2@L1
 	pop  this 4
 	push this 9
 	not
-if-goto IF-COND2@L2
+	if-goto IF-COND2@L2
 	push this 7
 	not
-if-goto IF-COND2@L3
+	if-goto IF-COND2@L3
 	push this 0
 	push 4
 	add
@@ -166,7 +166,7 @@ if-goto IF-COND2@L3
 	push else
 	push this 7
 	not
-if-goto IF-COND2@L4
+	if-goto IF-COND2@L4
 	push this 0
 	push 4
 	sub
@@ -183,10 +183,10 @@ if-goto IF-COND2@L4
 (IF-END@L1)
 	push this 8
 	not
-if-goto IF-COND2@L5
+	if-goto IF-COND2@L5
 	push this 7
 	not
-if-goto IF-COND2@L6
+	if-goto IF-COND2@L6
 	push this 1
 	push 4
 	add
@@ -204,7 +204,7 @@ if-goto IF-COND2@L6
 	push else
 	push this 7
 	not
-if-goto IF-COND2@L7
+	if-goto IF-COND2@L7
 	push this 1
 	push 4
 	sub
@@ -223,7 +223,7 @@ if-goto IF-COND2@L7
 	gt
 	not
 	not
-if-goto IF-COND2@L8
+	if-goto IF-COND2@L8
 	push 1
 	pop  this 14
 	push this 10
@@ -236,7 +236,7 @@ if-goto IF-COND2@L8
 	lt
 	not
 	not
-if-goto IF-COND2@L9
+	if-goto IF-COND2@L9
 	push 2
 	pop  this 14
 	push this 11
@@ -249,7 +249,7 @@ if-goto IF-COND2@L9
 	gt
 	not
 	not
-if-goto IF-COND2@L10
+	if-goto IF-COND2@L10
 	push 3
 	pop  this 14
 	push this 12
@@ -262,7 +262,7 @@ if-goto IF-COND2@L10
 	lt
 	not
 	not
-if-goto IF-COND2@L11
+	if-goto IF-COND2@L11
 	push 4
 	pop  this 14
 	push this 13
@@ -270,7 +270,7 @@ if-goto IF-COND2@L11
 	goto IF-END@L11
 (IF-COND2@L11)
 (IF-END@L11)
-call show 0
+	call show 0
 	pop temp 0
 	push this 14
 	return
@@ -287,7 +287,7 @@ call show 0
 	push 0
 	eq
 	not
-if-goto IF-COND2@L12
+	if-goto IF-COND2@L12
 	push 10
 	pop  local 7
 	goto IF-END@L12
@@ -311,7 +311,7 @@ if-goto IF-COND2@L12
 	and
 	or
 	not
-if-goto IF-COND2@L13
+	if-goto IF-COND2@L13
 	push 20
 	pop  local 7
 	goto IF-END@L13
@@ -325,7 +325,7 @@ if-goto IF-COND2@L13
 	push 1
 	eq
 	not
-if-goto IF-COND2@L14
+	if-goto IF-COND2@L14
 	push 506
 	pop  local 3
 	push local 6
@@ -348,7 +348,7 @@ if-goto IF-COND2@L14
 	push 2
 	eq
 	not
-if-goto IF-COND2@L15
+	if-goto IF-COND2@L15
 	push 0
 	pop  local 3
 	push local 6
@@ -370,7 +370,7 @@ if-goto IF-COND2@L15
 	push 3
 	eq
 	not
-if-goto IF-COND2@L16
+	if-goto IF-COND2@L16
 	push 250
 	pop  local 4
 	push local 5
@@ -408,7 +408,7 @@ if-goto IF-COND2@L16
 (IF-END@L14)
 	push local 3
 	push local 4
-call setDestination 2
+	call setDestination 2
 	pop temp 0
 	return
 

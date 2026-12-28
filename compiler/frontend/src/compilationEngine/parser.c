@@ -230,7 +230,7 @@ static bool compile_subroutine_call(Engine *e, SymTable *classT, SymTable *metho
     if (!engine_expect_symbol(e, ')')) return false;
 
     // TODO: better printing function
-    fprintf(e->out, "call %.*s", toktmp1.size, toktmp1.start);
+    fprintf(e->out, "\tcall %.*s", toktmp1.size, toktmp1.start);
     if (toktmp2.start)
     {
         fprintf(e->out, ".%.*s", toktmp2.size, toktmp2.start);
@@ -285,7 +285,7 @@ static bool compile_let(Engine *e, SymTable *classT, SymTable *methodT)
  * ------ VM -------
  *      compileExpression
  *      'not'
- * 'if-goto L1'
+ *      'if-goto L1'
  *      compileStatement(s) 
  *      'goto L2'
  * 'Label L1'
@@ -303,7 +303,7 @@ static bool compile_if(Engine *e, SymTable *classT, SymTable *methodT, LabelCoun
     if (!compile_expression(e, classT, methodT)) return false;
     if (!engine_expect_symbol(e, ')')) return false;
    
-    fprintf(e->out, "\tnot\n" "if-goto IF-COND2@L%d\n", ifltmp);
+    fprintf(e->out, "\tnot\n" "\tif-goto IF-COND2@L%d\n", ifltmp);
     
     // '{' statements '}'
     if (!engine_expect_symbol(e, '{')) return false;

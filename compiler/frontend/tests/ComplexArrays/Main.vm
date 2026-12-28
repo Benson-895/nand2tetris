@@ -1,11 +1,11 @@
 	push 10
-call Array.new 1
+	call Array.new 1
 	pop  local 0
 	push 5
-call Array.new 1
+	call Array.new 1
 	pop  local 1
 	push 1
-call Array.new 1
+	call Array.new 1
 	pop  local 2
 	push 3
 	push 2
@@ -35,7 +35,7 @@ call Array.new 1
 	push 3
 	sub
 	push 2
-call Main.double 1
+	call Main.double 1
 	sub
 	push 1
 	add
@@ -48,30 +48,30 @@ call Main.double 1
 	push 0
 	pop  local 2
 	push  Test 1: expected result: 5; actual result: 
-call Output.printString 1
+	call Output.printString 1
 	pop temp 0
 	push local 1
 	push 2
-call Output.printInt 1
+	call Output.printInt 1
 	pop temp 0
-call Output.println 0
+	call Output.println 0
 	pop temp 0
 	push  Test 2: expected result: 40; actual result: 
-call Output.printString 1
+	call Output.printString 1
 	pop temp 0
 	push local 0
 	push 5
-call Output.printInt 1
+	call Output.printInt 1
 	pop temp 0
-call Output.println 0
+	call Output.println 0
 	pop temp 0
 	push  Test 3: expected result: 0; actual result: 
-call Output.printString 1
+	call Output.printString 1
 	pop temp 0
 	push local 2
-call Output.printInt 1
+	call Output.printInt 1
 	pop temp 0
-call Output.println 0
+	call Output.println 0
 	pop temp 0
 	push null
 	pop  local 2
@@ -79,10 +79,10 @@ call Output.println 0
 	push null
 	eq
 	not
-if-goto IF-COND2@L0
+	if-goto IF-COND2@L0
 	push local 0
 	push 10
-call Main.fill 2
+	call Main.fill 2
 	pop temp 0
 	push local 0
 	push 3
@@ -110,22 +110,22 @@ call Main.fill 2
 (IF-COND2@L0)
 (IF-END@L0)
 	push  Test 4: expected result: 77; actual result: 
-call Output.printString 1
+	call Output.printString 1
 	pop temp 0
 	push local 2
 	push 1
-call Output.printInt 1
+	call Output.printInt 1
 	pop temp 0
-call Output.println 0
+	call Output.println 0
 	pop temp 0
 	push  Test 5: expected result: 110; actual result: 
-call Output.printString 1
+	call Output.printString 1
 	pop temp 0
 	push local 1
 	push 1
-call Output.printInt 1
+	call Output.printInt 1
 	pop temp 0
-call Output.println 0
+	call Output.println 0
 	pop temp 0
 	return
 
@@ -146,7 +146,7 @@ call Output.println 0
 	pop  argument 3
 	push argument 3
 	push 3
-call Array.new 1
+	call Array.new 1
 	pop  local 0
 	goto WHILE-COND@L0
 (WHILE-END@L0)
