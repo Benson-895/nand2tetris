@@ -244,7 +244,12 @@ static bool compile_subroutine_call(Engine *e, SymTable *classT, SymTable *metho
 // ====================
 //      STATEMENTS
 // ====================
-//{'let'} {varName} ('[' expression ']') = {expression?}
+/*{'let'} {varName} ('[' expression ']') = {expression?}
+ *
+ * ------ VM -------
+ *      compileExpression(s)
+ *      'pop var' (search for var in the symbol tables)
+ */ 
 static bool compile_let(Engine *e, SymTable *classT, SymTable *methodT)
 {
 
@@ -331,6 +336,7 @@ static bool compile_if(Engine *e, SymTable *classT, SymTable *methodT, LabelCoun
 
 /* 'while' '(' expressions ')' '{' statements '}'
  * 
+ * ------ VM -------
  * Label L1
  *      compileExpression(s)
  *      not
@@ -361,7 +367,12 @@ static bool compile_while(Engine *e, SymTable *classT, SymTable *methodT, LabelC
     return true;
 }
 
-// 'do' subroutineCall ';'
+/* 'do' subroutineCall ';'
+ *
+ * ------ VM -------
+ *      compileExpression(s)
+ *      'pop  temp 0'
+ */
 static bool compile_do(Engine *e, SymTable *classT, SymTable *methodT)
 {
 
@@ -372,12 +383,20 @@ static bool compile_do(Engine *e, SymTable *classT, SymTable *methodT)
 
     if (!engine_expect_symbol(e, ';')) return false;
 
-    fprintf(e->out, "\tpop temp 0\n");
+    fprintf(e->out, "\tpop  temp 0\n");
 
     return true;
 }
 
-// 'return' expression? ';'
+/* 'return' expression? ';'
+ *
+ * ------ VM -------
+ *      compileExpression(s)
+ *      'return'
+ *  OR
+ *      'push constant 0'
+ *      'return'
+ */
 static bool compile_return(Engine *e, SymTable *classT, SymTable *methodT)
 {
 
