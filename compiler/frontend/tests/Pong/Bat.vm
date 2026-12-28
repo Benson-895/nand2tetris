@@ -67,6 +67,8 @@ call show 0
 	push this 4
 	push 1
 	eq
+	not
+if-goto IF-COND2@L0
 	push this 0
 	push 4
 	sub
@@ -74,8 +76,13 @@ call show 0
 	push this 0
 	push 0
 	lt
+	not
+if-goto IF-COND2@L1
 	push 0
 	pop  this 0
+	goto IF-END@L1
+(IF-COND2@L1)
+(IF-END@L1)
 	push false
 call Screen.setColor 1
 	pop temp 0
@@ -108,6 +115,8 @@ call Screen.setColor 1
 	add
 call Screen.drawRectangle 4
 	pop temp 0
+	goto IF-END@L0
+(IF-COND2@L0)
 	push else
 	push this 0
 	push 4
@@ -118,10 +127,15 @@ call Screen.drawRectangle 4
 	add
 	push 511
 	gt
+	not
+if-goto IF-COND2@L2
 	push 511
 	push this 2
 	sub
 	pop  this 0
+	goto IF-END@L2
+(IF-COND2@L2)
+(IF-END@L2)
 	push false
 call Screen.setColor 1
 	pop temp 0
@@ -154,5 +168,6 @@ call Screen.setColor 1
 	add
 call Screen.drawRectangle 4
 	pop temp 0
+(IF-END@L0)
 	return
 

@@ -79,6 +79,8 @@ call Math.abs 1
 	lt
 	pop  this 7
 	push this 7
+	not
+if-goto IF-COND2@L0
 	push local 0
 	pop  local 2
 	push local 1
@@ -93,6 +95,8 @@ call Math.abs 1
 	push argument 7
 	lt
 	pop  this 9
+	goto IF-END@L0
+(IF-COND2@L0)
 	push else
 	push this 0
 	push argument 7
@@ -102,6 +106,7 @@ call Math.abs 1
 	push argument 8
 	lt
 	pop  this 9
+(IF-END@L0)
 	push 2
 	push local 1
 *
@@ -125,91 +130,146 @@ call hide 0
 	push this 4
 	push 0
 	lt
+	not
+if-goto IF-COND2@L1
 	push this 4
 	push this 5
 	add
 	pop  this 4
+	goto IF-END@L1
+(IF-COND2@L1)
 	push else
 	push this 4
 	push this 6
 	add
 	pop  this 4
 	push this 9
+	not
+if-goto IF-COND2@L2
 	push this 7
+	not
+if-goto IF-COND2@L3
 	push this 0
 	push 4
 	add
 	pop  this 0
+	goto IF-END@L3
+(IF-COND2@L3)
 	push else
 	push this 1
 	push 4
 	add
 	pop  this 1
+(IF-END@L3)
+	goto IF-END@L2
+(IF-COND2@L2)
 	push else
 	push this 7
+	not
+if-goto IF-COND2@L4
 	push this 0
 	push 4
 	sub
 	pop  this 0
+	goto IF-END@L4
+(IF-COND2@L4)
 	push else
 	push this 1
 	push 4
 	sub
 	pop  this 1
+(IF-END@L4)
+(IF-END@L2)
+(IF-END@L1)
 	push this 8
+	not
+if-goto IF-COND2@L5
 	push this 7
+	not
+if-goto IF-COND2@L6
 	push this 1
 	push 4
 	add
 	pop  this 1
+	goto IF-END@L6
+(IF-COND2@L6)
 	push else
 	push this 0
 	push 4
 	add
 	pop  this 0
+(IF-END@L6)
+	goto IF-END@L5
+(IF-COND2@L5)
 	push else
 	push this 7
+	not
+if-goto IF-COND2@L7
 	push this 1
 	push 4
 	sub
 	pop  this 1
+	goto IF-END@L7
+(IF-COND2@L7)
 	push else
 	push this 0
 	push 4
 	sub
 	pop  this 0
+(IF-END@L7)
+(IF-END@L5)
 	push this 0
 	push this 10
 	gt
 	not
+	not
+if-goto IF-COND2@L8
 	push 1
 	pop  this 14
 	push this 10
 	pop  this 0
+	goto IF-END@L8
+(IF-COND2@L8)
+(IF-END@L8)
 	push this 0
 	push this 11
 	lt
 	not
+	not
+if-goto IF-COND2@L9
 	push 2
 	pop  this 14
 	push this 11
 	pop  this 0
+	goto IF-END@L9
+(IF-COND2@L9)
+(IF-END@L9)
 	push this 1
 	push this 12
 	gt
 	not
+	not
+if-goto IF-COND2@L10
 	push 3
 	pop  this 14
 	push this 12
 	pop  this 1
+	goto IF-END@L10
+(IF-COND2@L10)
+(IF-END@L10)
 	push this 1
 	push this 13
 	lt
 	not
+	not
+if-goto IF-COND2@L11
 	push 4
 	pop  this 14
 	push this 13
 	pop  this 1
+	goto IF-END@L11
+(IF-COND2@L11)
+(IF-END@L11)
 call show 0
 	pop temp 0
 	push this 14
@@ -226,8 +286,12 @@ call show 0
 	push argument 9
 	push 0
 	eq
+	not
+if-goto IF-COND2@L12
 	push 10
 	pop  local 7
+	goto IF-END@L12
+(IF-COND2@L12)
 	push else
 	push this 2
 	push 0
@@ -246,14 +310,22 @@ call show 0
 	eq
 	and
 	or
+	not
+if-goto IF-COND2@L13
 	push 20
 	pop  local 7
+	goto IF-END@L13
+(IF-COND2@L13)
 	push else
 	push 5
 	pop  local 7
+(IF-END@L13)
+(IF-END@L12)
 	push this 14
 	push 1
 	eq
+	not
+if-goto IF-COND2@L14
 	push 506
 	pop  local 3
 	push local 6
@@ -269,10 +341,14 @@ call show 0
 *
 	add
 	pop  local 4
+	goto IF-END@L14
+(IF-COND2@L14)
 	push else
 	push this 14
 	push 2
 	eq
+	not
+if-goto IF-COND2@L15
 	push 0
 	pop  local 3
 	push local 6
@@ -287,10 +363,14 @@ call show 0
 *
 	add
 	pop  local 4
+	goto IF-END@L15
+(IF-COND2@L15)
 	push else
 	push this 14
 	push 3
 	eq
+	not
+if-goto IF-COND2@L16
 	push 250
 	pop  local 4
 	push local 5
@@ -306,6 +386,8 @@ call show 0
 *
 	add
 	pop  local 3
+	goto IF-END@L16
+(IF-COND2@L16)
 	push else
 	push 0
 	pop  local 4
@@ -321,6 +403,9 @@ call show 0
 *
 	add
 	pop  local 3
+(IF-END@L16)
+(IF-END@L15)
+(IF-END@L14)
 	push local 3
 	push local 4
 call setDestination 2

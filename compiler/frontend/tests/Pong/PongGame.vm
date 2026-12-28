@@ -80,22 +80,37 @@ call Sys.wait 1
 	push local 0
 	push 130
 	eq
+	not
+if-goto IF-COND2@L0
 	push 1
 call bat.setDirection 1
 	pop temp 0
+	goto IF-END@L0
+(IF-COND2@L0)
 	push else
 	push local 0
 	push 132
 	eq
+	not
+if-goto IF-COND2@L1
 	push 2
 call bat.setDirection 1
 	pop temp 0
+	goto IF-END@L1
+(IF-COND2@L1)
 	push else
 	push local 0
 	push 140
 	eq
+	not
+if-goto IF-COND2@L2
 	push true
 	pop  this 3
+	goto IF-END@L2
+(IF-COND2@L2)
+(IF-END@L2)
+(IF-END@L1)
+(IF-END@L0)
 	push local 0
 	push 0
 	eq
@@ -113,6 +128,8 @@ call moveBall 0
 call Sys.wait 1
 	pop temp 0
 	push this 3
+	not
+if-goto IF-COND2@L3
 	push 10
 	push 27
 call Output.moveCursor 2
@@ -120,6 +137,9 @@ call Output.moveCursor 2
 	push  Game Over
 call Output.printString 1
 	pop temp 0
+	goto IF-END@L3
+(IF-COND2@L3)
+(IF-END@L3)
 	return
 
 call ball.move 0
@@ -132,6 +152,8 @@ call ball.move 0
 	eq
 	not
 	and
+	not
+if-goto IF-COND2@L4
 	push this 2
 	pop  this 5
 	push 0
@@ -147,6 +169,8 @@ call ball.getRight 0
 	push this 2
 	push 4
 	eq
+	not
+if-goto IF-COND2@L5
 	push local 2
 	push local 5
 	gt
@@ -157,22 +181,34 @@ call ball.getRight 0
 	pop  this 3
 	push this 3
 	not
+	not
+if-goto IF-COND2@L6
 	push local 5
 	push local 2
 	push 10
 	add
 	lt
+	not
+if-goto IF-COND2@L7
 	push 1
 	neg
 	pop  local 1
+	goto IF-END@L7
+(IF-COND2@L7)
 	push else
 	push local 4
 	push local 3
 	push 10
 	sub
 	gt
+	not
+if-goto IF-COND2@L8
 	push 1
 	pop  local 1
+	goto IF-END@L8
+(IF-COND2@L8)
+(IF-END@L8)
+(IF-END@L7)
 	push this 6
 	push 2
 	sub
@@ -191,8 +227,17 @@ call Output.moveCursor 2
 	push this 4
 call Output.printInt 1
 	pop temp 0
+	goto IF-END@L6
+(IF-COND2@L6)
+(IF-END@L6)
+	goto IF-END@L5
+(IF-COND2@L5)
+(IF-END@L5)
 	push local 1
 call ball.bounce 1
 	pop temp 0
+	goto IF-END@L4
+(IF-COND2@L4)
+(IF-END@L4)
 	return
 

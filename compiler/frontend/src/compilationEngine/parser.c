@@ -56,20 +56,20 @@ bool compile_class(Engine *e, SymTable *classT, SymTable *methodT);
 static bool compile_class_var_dec(Engine *e, SymTable *classT,
         Variable *var, SegmentCounter *i);
 static bool compile_subroutine(Engine *e, SymTable *classT, SymTable *methodT,
-        Variable *var, SegmentCounter *i);
+        Variable *var, SegmentCounter *i, int *labelCount);
 static bool compile_parameter_list(Engine *e, SymTable *methodT,
         Variable *var, SegmentCounter *i);
 static bool compile_subroutine_body(Engine *e, SymTable *classT, SymTable *methodT,
-        Variable *var, SegmentCounter *i);
+        Variable *var, SegmentCounter *i, int *labelCount);
 static bool compile_var_dec(Engine *e, SymTable *methodT,
         Variable *var, SegmentCounter *i);
 
+static bool compile_statements(Engine *e, SymTable *classT, SymTable *methodT, int *labelCount);
 static bool compile_let(Engine *e, SymTable *classT, SymTable *methodT);
-static bool compile_if(Engine *e, SymTable *classT, SymTable *methodT);
-static bool compile_while(Engine *e, SymTable *classT, SymTable *methodT);
+static bool compile_if(Engine *e, SymTable *classT, SymTable *methodT, int *labelCount);
+static bool compile_while(Engine *e, SymTable *classT, SymTable *methodT, int *labelCount);
 static bool compile_do(Engine *e, SymTable *classT, SymTable *methodT);
 static bool compile_return(Engine *e, SymTable *classT, SymTable *methodT);
-static bool compile_statements(Engine *e, SymTable *classT, SymTable *methodT);
 
 static bool compile_term(Engine *e, SymTable *classT, SymTable *methodT);
 static bool compile_expression(Engine *e, SymTable *classT, SymTable *methodT);
@@ -280,10 +280,21 @@ static bool compile_let(Engine *e, SymTable *classT, SymTable *methodT)
     return  true;
 }
 
-// 'if' '(' expression ')' '{' statements '}' ( 'else' '{' statements '}' )?
-static bool compile_if(Engine *e, SymTable *classT, SymTable *methodT)
+/* 'if' '(' expression ')' '{' statements '}' ( 'else' '{' statements '}' )?
+ *
+ * ------ VM -------
+ *      compileExpression
+ *      'not'
+ * 'if-goto L1'
+ *      compileStatement(s) 
+ *      'goto L2'
+ * 'Label L1'
+ *      compileStatements
+ * 'Label L2'
+ */
+static bool compile_if(Engine *e, SymTable *classT, SymTable *methodT, int *labelCount)
 {
-
+    int l = (*labelCount)++;
     // if
     engine_advance(e);
 
@@ -291,13 +302,16 @@ static bool compile_if(Engine *e, SymTable *classT, SymTable *methodT)
     if (!engine_expect_symbol(e, '(')) return false;
     if (!compile_expression(e, classT, methodT)) return false;
     if (!engine_expect_symbol(e, ')')) return false;
-
-
-
+   
+    fprintf(e->out, "\tnot\n" "if-goto IF-COND2@L%d\n", l);
+    
     // '{' statements '}'
     if (!engine_expect_symbol(e, '{')) return false;
-    if (!compile_statements(e, classT, methodT)) return false;
+    if (!compile_statements(e, classT, methodT, labelCount)) return false;
     if (!engine_expect_symbol(e, '}')) return false;
+
+    fprintf(e->out, "\tgoto IF-END@L%d\n" "(IF-COND2@L%d)\n", l, l);
+
 
     // else '{ statements '}'
     if (engine_check_keyword(e, "else"))
@@ -306,15 +320,17 @@ static bool compile_if(Engine *e, SymTable *classT, SymTable *methodT)
         engine_advance(e);
        // '{' statements '}'
         if (!engine_expect_symbol(e, '{')) return false;
-        if (!compile_statements(e, classT, methodT)) return false;
+        if (!compile_statements(e, classT, methodT, labelCount)) return false;
         if (!engine_expect_symbol(e, '}')) return false;
     }
+
+    fprintf(e->out, "(IF-END@L%d)\n", l);
 
     return true;
 }
 
 // 'while' '(' expressions ')' '{' statements '}'
-static bool compile_while(Engine *e, SymTable *classT, SymTable *methodT)
+static bool compile_while(Engine *e, SymTable *classT, SymTable *methodT, int *labelCount)
 {
 
     // while
@@ -327,7 +343,7 @@ static bool compile_while(Engine *e, SymTable *classT, SymTable *methodT)
 
     // '{' statements '}'
     if (!engine_expect_symbol(e, '{')) return false;
-    if (!compile_statements(e, classT, methodT)) return false;
+    if (!compile_statements(e, classT, methodT, labelCount)) return false;
     if (!engine_expect_symbol(e, '}')) return false;
 
     return true;
@@ -372,7 +388,7 @@ static bool compile_return(Engine *e, SymTable *classT, SymTable *methodT)
 
 // statements -> statement*
 // statement  -> letStatement | doStatement | ifStatement | whileStatement | returnStatement
-static bool compile_statements(Engine *e, SymTable *classT, SymTable *methodT)
+static bool compile_statements(Engine *e, SymTable *classT, SymTable *methodT, int *labelCount)
 {
 
     while (engine_check_type(e, KEYWORD))
@@ -382,9 +398,9 @@ static bool compile_statements(Engine *e, SymTable *classT, SymTable *methodT)
         else if (engine_check_keyword(e, "do"))
                 {if (!compile_do(e, classT, methodT))     return false;}
         else if (engine_check_keyword(e, "if"))
-                {if (!compile_if(e, classT, methodT))     return false;}
+                {if (!compile_if(e, classT, methodT, labelCount))     return false;}
         else if (engine_check_keyword(e, "while"))
-                {if (!compile_while(e, classT, methodT))  return false;}
+                {if (!compile_while(e, classT, methodT, labelCount))  return false;}
         else if (engine_check_keyword(e, "return"))
                 {if (!compile_return(e, classT, methodT)) return false;}
         else
@@ -459,7 +475,7 @@ static bool compile_var_dec(Engine *e, SymTable *methodT,
 
 // '{' varDec* statements '}'
 static bool compile_subroutine_body(Engine *e, SymTable *classT, SymTable *methodT,
-        Variable *var, SegmentCounter *i)
+        Variable *var, SegmentCounter *i, int *labelCount)
 {
 
     if (!engine_expect_symbol(e, '{')) return false;
@@ -468,7 +484,7 @@ static bool compile_subroutine_body(Engine *e, SymTable *classT, SymTable *metho
     while (engine_check_keyword(e, "var"))
         if (!compile_var_dec(e, methodT, var, i)) return false;
 
-     if (!compile_statements(e, classT, methodT)) return false;
+     if (!compile_statements(e, classT, methodT, labelCount)) return false;
 
    if (!engine_expect_symbol(e, '}')) return false;
 
@@ -521,7 +537,7 @@ static bool compile_parameter_list(Engine *e, SymTable *methodT,
 
 // ('constructor' | 'function' | 'method'), ('void' |type), subroutineName, '('parameterList')', subroutineBody
 static bool compile_subroutine(Engine *e, SymTable *classT, SymTable *methodT,
-        Variable *var, SegmentCounter *i)
+        Variable *var, SegmentCounter *i, int *labelCount)
 {
 
     engine_advance(e);
@@ -552,7 +568,7 @@ static bool compile_subroutine(Engine *e, SymTable *classT, SymTable *methodT,
 
     if (!engine_expect_symbol(e, ')')) return false;
 
-    if (!compile_subroutine_body(e, classT, methodT, var, i)) return false;
+    if (!compile_subroutine_body(e, classT, methodT, var, i, labelCount)) return false;
 
     return true;
 }
@@ -655,10 +671,12 @@ bool compile_class(Engine *e, SymTable *classT, SymTable *methodT)
     // methods and funcs
     var = make_variable("this", 4, className, strlen(className), ARGUMENT);
     append(methodT, &var, &i.argumenti);
+    // if lablel counter
+    int ifLabelCounter = 0;
     while (engine_check_keyword(e, "constructor") ||
                 engine_check_keyword(e, "method")      ||
                 engine_check_keyword(e, "function"))
-        if(!compile_subroutine(e, classT, methodT, &var, &i)) goto free;
+        if(!compile_subroutine(e, classT, methodT, &var, &i, &ifLabelCounter)) goto free;
 
 
 

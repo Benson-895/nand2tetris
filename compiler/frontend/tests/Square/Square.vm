@@ -55,6 +55,8 @@ call Screen.drawRectangle 4
 	push 510
 	lt
 	and
+	not
+if-goto IF-COND2@L0
 call erase 0
 	pop temp 0
 	push this 2
@@ -63,11 +65,16 @@ call erase 0
 	pop  this 2
 call draw 0
 	pop temp 0
+	goto IF-END@L0
+(IF-COND2@L0)
+(IF-END@L0)
 	return
 
 	push this 2
 	push 2
 	gt
+	not
+if-goto IF-COND2@L1
 call erase 0
 	pop temp 0
 	push this 2
@@ -76,11 +83,16 @@ call erase 0
 	pop  this 2
 call draw 0
 	pop temp 0
+	goto IF-END@L1
+(IF-COND2@L1)
+(IF-END@L1)
 	return
 
 	push this 1
 	push 1
 	gt
+	not
+if-goto IF-COND2@L2
 	push false
 call Screen.setColor 1
 	pop temp 0
@@ -115,6 +127,9 @@ call Screen.setColor 1
 	add
 call Screen.drawRectangle 4
 	pop temp 0
+	goto IF-END@L2
+(IF-COND2@L2)
+(IF-END@L2)
 	return
 
 	push this 1
@@ -122,6 +137,8 @@ call Screen.drawRectangle 4
 	add
 	push 254
 	lt
+	not
+if-goto IF-COND2@L3
 	push false
 call Screen.setColor 1
 	pop temp 0
@@ -156,11 +173,16 @@ call Screen.setColor 1
 	add
 call Screen.drawRectangle 4
 	pop temp 0
+	goto IF-END@L3
+(IF-COND2@L3)
+(IF-END@L3)
 	return
 
 	push this 0
 	push 1
 	gt
+	not
+if-goto IF-COND2@L4
 	push false
 call Screen.setColor 1
 	pop temp 0
@@ -195,6 +217,9 @@ call Screen.setColor 1
 	add
 call Screen.drawRectangle 4
 	pop temp 0
+	goto IF-END@L4
+(IF-COND2@L4)
+(IF-END@L4)
 	return
 
 	push this 0
@@ -202,6 +227,8 @@ call Screen.drawRectangle 4
 	add
 	push 510
 	lt
+	not
+if-goto IF-COND2@L5
 	push false
 call Screen.setColor 1
 	pop temp 0
@@ -236,5 +263,8 @@ call Screen.setColor 1
 	add
 call Screen.drawRectangle 4
 	pop temp 0
+	goto IF-END@L5
+(IF-COND2@L5)
+(IF-END@L5)
 	return
 

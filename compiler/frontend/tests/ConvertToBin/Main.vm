@@ -26,18 +26,24 @@ call Main.nextMask 1
 	push 16
 	gt
 	not
+	not
+if-goto IF-COND2@L0
 	push local 0
 	push local 1
 	and
 	push 0
 	eq
 	not
+	not
+if-goto IF-COND2@L1
 	push 8000
 	push local 2
 	add
 	push 1
 call Memory.poke 2
 	pop temp 0
+	goto IF-END@L1
+(IF-COND2@L1)
 	push else
 	push 8000
 	push local 2
@@ -45,23 +51,32 @@ call Memory.poke 2
 	push 0
 call Memory.poke 2
 	pop temp 0
+(IF-END@L1)
+	goto IF-END@L0
+(IF-COND2@L0)
 	push else
 	push false
 	pop  local 3
+(IF-END@L0)
 	return
 
 	push local 1
 	push 0
 	eq
+	not
+if-goto IF-COND2@L2
 	push 1
 	return
 
+	goto IF-END@L2
+(IF-COND2@L2)
 	push else
 	push local 1
 	push 2
 *
 	return
 
+(IF-END@L2)
 	push argument 4
 	push 0
 	gt
