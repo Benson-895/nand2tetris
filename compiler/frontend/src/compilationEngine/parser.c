@@ -56,13 +56,15 @@ bool compile_class(Engine *e, SymTable *classT, SymTable *methodT);
 static bool compile_class_var_dec(Engine *e, SymTable *classT,
         Variable *var, SegmentCounter *i);
 static bool compile_subroutine(Engine *e, SymTable *classT, SymTable *methodT,
-        Variable *var, SegmentCounter *i, LabelCounter *lc);
+        Variable *var, SegmentCounter *i, LabelCounter *lc,
+        char* className);
 static bool compile_parameter_list(Engine *e, SymTable *methodT,
         Variable *var, SegmentCounter *i);
 static bool compile_subroutine_body(Engine *e, SymTable *classT, SymTable *methodT,
-        Variable *var, SegmentCounter *i, LabelCounter *lc);
+        Variable *var, SegmentCounter *i, LabelCounter *lc,
+        char* className, char* functionName);
 static bool compile_var_dec(Engine *e, SymTable *methodT,
-        Variable *var, SegmentCounter *i);
+        Variable *var, SegmentCounter *i, unsigned *varCount);
 
 static bool compile_statements(Engine *e, SymTable *classT, SymTable *methodT, LabelCounter *lc);
 static bool compile_let(Engine *e, SymTable *classT, SymTable *methodT);
@@ -98,7 +100,7 @@ static bool compile_term(Engine *e, SymTable *classT, SymTable *methodT)
         engine_check_type(e, STRING_CONST) ||
         is_keyword_const(e) )
     {
-        engine_push_token(e);
+        engine_push_token(e, "push constant");
         engine_advance(e);
     }
     else if (engine_check_type(e, SYMBOL) && (*e->currentToken.start == '('))
@@ -321,7 +323,7 @@ static bool compile_if(Engine *e, SymTable *classT, SymTable *methodT, LabelCoun
     // else '{ statements '}'
     if (engine_check_keyword(e, "else"))
     {
-        engine_push_token(e);
+        engine_push_token(e, "push");
         engine_advance(e);
        // '{' statements '}'
         if (!engine_expect_symbol(e, '{')) return false;
@@ -406,13 +408,11 @@ static bool compile_return(Engine *e, SymTable *classT, SymTable *methodT)
     if (!engine_check_symbol(e, ';'))
     {
         if (!compile_expression(e, classT, methodT))
-        {
-            fprintf(e->out, "\tpush constatnt 0");
             return false;
-        }
+            
+        fprintf(e->out, "\tpush constatnt 0");
     }
     if (!engine_expect_symbol(e, ';')) return false;
-
     fprintf(e->out, "\treturn\n\n");
     return true;
 }
@@ -447,7 +447,7 @@ static bool compile_statements(Engine *e, SymTable *classT, SymTable *methodT, L
 // ============================
 // 'var' type varName (',' varName)* ';'
 static bool compile_var_dec(Engine *e, SymTable *methodT,
-        Variable *var, SegmentCounter *i)
+        Variable *var, SegmentCounter *i, unsigned *varCount)
 {
     var->kind = LOCAL;
 
@@ -480,6 +480,7 @@ static bool compile_var_dec(Engine *e, SymTable *methodT,
         return false;
     }
 
+    (*varCount)++;
 
     while (engine_check_symbol(e, ','))
     {
@@ -496,6 +497,8 @@ static bool compile_var_dec(Engine *e, SymTable *methodT,
             engine_print_error(e, "EXPECTED VARIABLE NAME\n");
             return false;
         }
+
+        (*varCount)++;
     }
 
     if (!engine_expect_symbol(e, ';')) return false;
@@ -506,14 +509,18 @@ static bool compile_var_dec(Engine *e, SymTable *methodT,
 
 // '{' varDec* statements '}'
 static bool compile_subroutine_body(Engine *e, SymTable *classT, SymTable *methodT,
-        Variable *var, SegmentCounter *i, LabelCounter *lc)
+        Variable *var, SegmentCounter *i, LabelCounter *lc,
+        char* className, char* functionName)
 {
 
     if (!engine_expect_symbol(e, '{')) return false;
 
+    unsigned varCount = 0;
     // zero or more variables
     while (engine_check_keyword(e, "var"))
-        if (!compile_var_dec(e, methodT, var, i)) return false;
+        if (!compile_var_dec(e, methodT, var, i, &varCount)) return false;
+
+    fprintf(e->out, "function %s.%s %d\n", className, functionName, varCount);
 
      if (!compile_statements(e, classT, methodT, lc)) return false;
 
@@ -566,9 +573,25 @@ static bool compile_parameter_list(Engine *e, SymTable *methodT,
     return true;
 }
 
-// ('constructor' | 'function' | 'method'), ('void' |type), subroutineName, '('parameterList')', subroutineBody
+/* ('constructor' | 'function' | 'method'), ('void' |type), subroutineName, '('parameterList')', subroutineBody
+* 
+*   compileParameterList
+*   compileVarDec
+*   ouotput 'function className.subroutineName localVarCount'
+*   compileStatement(s)
+*
+* to get localVarCount you have to first run compile_var_dec
+* which is in compile_subroutine_body
+*
+* this becomes 
+* ------- VM ---------
+* 'function className.subroutineName localVarCount'
+*       compileStatement(s)
+*   
+*/
 static bool compile_subroutine(Engine *e, SymTable *classT, SymTable *methodT,
-        Variable *var, SegmentCounter *i, LabelCounter *lc)
+        Variable *var, SegmentCounter *i, LabelCounter *lc, 
+        char* className)
 {
 
     engine_advance(e);
@@ -591,17 +614,24 @@ static bool compile_subroutine(Engine *e, SymTable *classT, SymTable *methodT,
         engine_print_error(e, "EXPECTED A SUBROUTINE NAME");
         return false;
     }
+    char* functionName = get_cstr(e);
     engine_advance(e);
 
-    if (!engine_expect_symbol(e, '(')) return false;
+    if (!engine_expect_symbol(e, '(')) goto free_function_name;
 
-    if (!compile_parameter_list(e, methodT, var, i)) return false;
+    if (!compile_parameter_list(e, methodT, var, i)) goto free_function_name;
 
-    if (!engine_expect_symbol(e, ')')) return false;
+    if (!engine_expect_symbol(e, ')')) goto free_function_name;
 
-    if (!compile_subroutine_body(e, classT, methodT, var, i, lc)) return false;
+    if (!compile_subroutine_body(e, classT, methodT, var, i, lc, className, functionName))
+        goto free_function_name;
 
+    free(functionName);
     return true;
+
+free_function_name:
+    free(functionName);
+    return false;
 }
 
 // ('static' | 'field') type variableName (',' variableName)* ';'
@@ -707,7 +737,8 @@ bool compile_class(Engine *e, SymTable *classT, SymTable *methodT)
     while (engine_check_keyword(e, "constructor") ||
                 engine_check_keyword(e, "method")      ||
                 engine_check_keyword(e, "function"))
-        if(!compile_subroutine(e, classT, methodT, &var, &i, &labelCounter)) goto free;
+        if(!compile_subroutine(e, classT, methodT, &var, &i, &labelCounter, className))
+            goto free;
 
 
 

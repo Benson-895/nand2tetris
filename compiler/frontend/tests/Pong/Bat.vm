@@ -1,3 +1,4 @@
+function Bat.new 0
 	push argument 1
 	pop  this 0
 	push argument 2
@@ -6,32 +7,36 @@
 	pop  this 2
 	push argument 4
 	pop  this 3
-	push 2
+	push constant 2
 	pop  this 4
 	call show 0
-	pop temp 0
-	push this
-	return
+	pop  temp 0
+	push constant this
+	push constatnt 0	return
 
-	push this
+function Bat.dispose 0
+	push constant this
 	call Memory.deAlloc 1
-	pop temp 0
+	pop  temp 0
 	return
 
-	push true
+function Bat.show 0
+	push constant true
 	call Screen.setColor 1
-	pop temp 0
+	pop  temp 0
 	call draw 0
-	pop temp 0
+	pop  temp 0
 	return
 
-	push false
+function Bat.hide 0
+	push constant false
 	call Screen.setColor 1
-	pop temp 0
+	pop  temp 0
 	call draw 0
-	pop temp 0
+	pop  temp 0
 	return
 
+function Bat.draw 0
 	push this 0
 	push this 1
 	push this 0
@@ -41,123 +46,128 @@
 	push this 3
 	add
 	call Screen.drawRectangle 4
-	pop temp 0
+	pop  temp 0
 	return
 
+function Bat.setDirection 0
 	push argument 5
 	pop  this 4
 	return
 
+function Bat.getLeft 0
 	push this 0
-	return
+	push constatnt 0	return
 
+function Bat.getRight 0
 	push this 0
 	push this 2
 	add
-	return
+	push constatnt 0	return
 
+function Bat.setWidth 0
 	call hide 0
-	pop temp 0
+	pop  temp 0
 	push argument 3
 	pop  this 2
 	call show 0
-	pop temp 0
+	pop  temp 0
 	return
 
+function Bat.move 0
 	push this 4
-	push 1
+	push constant 1
 	eq
 	not
 	if-goto IF-COND2@L0
 	push this 0
-	push 4
+	push constant 4
 	sub
 	pop  this 0
 	push this 0
-	push 0
+	push constant 0
 	lt
 	not
 	if-goto IF-COND2@L1
-	push 0
+	push constant 0
 	pop  this 0
 	goto IF-END@L1
 (IF-COND2@L1)
 (IF-END@L1)
-	push false
+	push constant false
 	call Screen.setColor 1
-	pop temp 0
+	pop  temp 0
 	push this 0
 	push this 2
 	add
-	push 1
+	push constant 1
 	add
 	push this 1
 	push this 0
 	push this 2
 	add
-	push 4
+	push constant 4
 	add
 	push this 1
 	push this 3
 	add
 	call Screen.drawRectangle 4
-	pop temp 0
-	push true
+	pop  temp 0
+	push constant true
 	call Screen.setColor 1
-	pop temp 0
+	pop  temp 0
 	push this 0
 	push this 1
 	push this 0
-	push 3
+	push constant 3
 	add
 	push this 1
 	push this 3
 	add
 	call Screen.drawRectangle 4
-	pop temp 0
+	pop  temp 0
 	goto IF-END@L0
 (IF-COND2@L0)
 	push else
 	push this 0
-	push 4
+	push constant 4
 	add
 	pop  this 0
 	push this 0
 	push this 2
 	add
-	push 511
+	push constant 511
 	gt
 	not
 	if-goto IF-COND2@L2
-	push 511
+	push constant 511
 	push this 2
 	sub
 	pop  this 0
 	goto IF-END@L2
 (IF-COND2@L2)
 (IF-END@L2)
-	push false
+	push constant false
 	call Screen.setColor 1
-	pop temp 0
+	pop  temp 0
 	push this 0
-	push 4
+	push constant 4
 	sub
 	push this 1
 	push this 0
-	push 1
+	push constant 1
 	sub
 	push this 1
 	push this 3
 	add
 	call Screen.drawRectangle 4
-	pop temp 0
-	push true
+	pop  temp 0
+	push constant true
 	call Screen.setColor 1
-	pop temp 0
+	pop  temp 0
 	push this 0
 	push this 2
 	add
-	push 3
+	push constant 3
 	sub
 	push this 1
 	push this 0
@@ -167,7 +177,7 @@
 	push this 3
 	add
 	call Screen.drawRectangle 4
-	pop temp 0
+	pop  temp 0
 (IF-END@L0)
 	return
 
