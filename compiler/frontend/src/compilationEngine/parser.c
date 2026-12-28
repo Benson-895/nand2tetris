@@ -397,17 +397,11 @@ static bool compile_do(Engine *e, SymTable *classT, SymTable *methodT)
  *  OR
  *      'push constant 0'
  *      'return'
-=======
- * ------ VM -------
- *      compileExpression(s)
- *  OR
- *      'push constant 0'
+ *
  * OR (in the case of a constructor where the jack code is 'return this'
  *      'push pointer 0'
  *
  *      return
- *
->>>>>>> master
  */
 static bool compile_return(Engine *e, SymTable *classT, SymTable *methodT)
 {
