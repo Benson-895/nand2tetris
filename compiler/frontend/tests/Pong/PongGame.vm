@@ -60,14 +60,20 @@ call PongGame.new 0
 	push static 0
 	return
 
+(WHILE-COND@L0)
 	push this 3
 	not
+	not
+	if-goto WHILE-END@L0
+(WHILE-COND@L1)
 	push local 0
 	push 0
 	eq
 	push this 3
 	not
 	and
+	not
+	if-goto WHILE-END@L1
 call Keyboard.keyPressed 0
 	pop  local 0
 call bat.move 0
@@ -77,6 +83,8 @@ call moveBall 0
 	push 50
 call Sys.wait 1
 	pop temp 0
+	goto WHILE-COND@L1
+(WHILE-END@L1)
 	push local 0
 	push 130
 	eq
@@ -111,6 +119,7 @@ if-goto IF-COND2@L2
 (IF-END@L2)
 (IF-END@L1)
 (IF-END@L0)
+(WHILE-COND@L2)
 	push local 0
 	push 0
 	eq
@@ -118,6 +127,8 @@ if-goto IF-COND2@L2
 	push this 3
 	not
 	and
+	not
+	if-goto WHILE-END@L2
 call Keyboard.keyPressed 0
 	pop  local 0
 call bat.move 0
@@ -127,6 +138,10 @@ call moveBall 0
 	push 50
 call Sys.wait 1
 	pop temp 0
+	goto WHILE-COND@L2
+(WHILE-END@L2)
+	goto WHILE-COND@L0
+(WHILE-END@L0)
 	push this 3
 	not
 if-goto IF-COND2@L3

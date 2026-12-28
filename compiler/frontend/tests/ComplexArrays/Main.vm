@@ -134,9 +134,12 @@ call Output.println 0
 *
 	return
 
+(WHILE-COND@L0)
 	push argument 3
 	push 0
 	gt
+	not
+	if-goto WHILE-END@L0
 	push argument 3
 	push 1
 	sub
@@ -145,5 +148,7 @@ call Output.println 0
 	push 3
 call Array.new 1
 	pop  local 0
+	goto WHILE-COND@L0
+(WHILE-END@L0)
 	return
 

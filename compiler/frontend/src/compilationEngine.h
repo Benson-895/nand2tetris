@@ -26,7 +26,6 @@ typedef enum
 //for printing
 extern const char* varKinds[];
 
-
 /*
  * a variable entry in the class and method system tables.
  *
@@ -69,6 +68,11 @@ typedef struct
     unsigned locali;
 } SegmentCounter;
 
+typedef struct
+{
+    unsigned ifL;
+    unsigned whileL;
+} LabelCounter;
 
 
 // ==================
