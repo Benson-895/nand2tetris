@@ -1,3 +1,7 @@
+function Ball.new 0
+	push constant 15
+	call Memory.alloc 1
+	pop  pointer 0
 	push argument 1
 	pop  this 0
 	push argument 2
@@ -5,61 +9,70 @@
 	push argument 3
 	pop  this 10
 	push argument 4
-	push 6
+	push constant 6
 	sub
 	pop  this 11
 	push argument 5
 	pop  this 12
 	push argument 6
-	push 6
+	push constant 6
 	sub
 	pop  this 13
-	push 0
+	push constant 0
 	pop  this 14
 	call show 0
-	pop temp 0
-	push this
+	pop  temp 0
+	push pointer 0
 	return
 
-	push this
+function Ball.dispose 0
+	push constant this
 	call Memory.deAlloc 1
-	pop temp 0
+	pop  temp 0
 	return
 
-	push true
+function Ball.show 0
+	push constant true
 	call Screen.setColor 1
-	pop temp 0
+	pop  temp 0
 	call draw 0
-	pop temp 0
+	pop  temp 0
 	return
 
-	push false
+function Ball.hide 0
+	push constant false
 	call Screen.setColor 1
-	pop temp 0
+	pop  temp 0
 	call draw 0
-	pop temp 0
+	pop  temp 0
 	return
 
+function Ball.draw 0
 	push this 0
 	push this 1
 	push this 0
-	push 5
+	push constant 5
 	add
 	push this 1
-	push 5
+	push constant 5
 	add
 	call Screen.drawRectangle 4
-	pop temp 0
+	pop  temp 0
 	return
 
+function Ball.getLeft 0
 	push this 0
+	push constatnt 0
 	return
 
+function Ball.getRight 0
 	push this 0
-	push 5
+	push constant 5
 	add
+	push constatnt 0
 	return
 
+function Ball.setDestination 3
 	push argument 7
 	push this 0
 	sub
@@ -107,17 +120,17 @@
 	lt
 	pop  this 9
 (IF-END@L0)
-	push 2
+	push constant 2
 	push local 1
 *
 	push local 0
 	sub
 	pop  this 4
-	push 2
+	push constant 2
 	push local 1
 *
 	pop  this 5
-	push 2
+	push constant 2
 	push local 1
 	push local 0
 	sub
@@ -125,10 +138,11 @@
 	pop  this 6
 	return
 
+function Ball.move 0
 	call hide 0
-	pop temp 0
+	pop  temp 0
 	push this 4
-	push 0
+	push constant 0
 	lt
 	not
 	if-goto IF-COND2@L1
@@ -150,14 +164,14 @@
 	not
 	if-goto IF-COND2@L3
 	push this 0
-	push 4
+	push constant 4
 	add
 	pop  this 0
 	goto IF-END@L3
 (IF-COND2@L3)
 	push else
 	push this 1
-	push 4
+	push constant 4
 	add
 	pop  this 1
 (IF-END@L3)
@@ -168,14 +182,14 @@
 	not
 	if-goto IF-COND2@L4
 	push this 0
-	push 4
+	push constant 4
 	sub
 	pop  this 0
 	goto IF-END@L4
 (IF-COND2@L4)
 	push else
 	push this 1
-	push 4
+	push constant 4
 	sub
 	pop  this 1
 (IF-END@L4)
@@ -188,14 +202,14 @@
 	not
 	if-goto IF-COND2@L6
 	push this 1
-	push 4
+	push constant 4
 	add
 	pop  this 1
 	goto IF-END@L6
 (IF-COND2@L6)
 	push else
 	push this 0
-	push 4
+	push constant 4
 	add
 	pop  this 0
 (IF-END@L6)
@@ -206,14 +220,14 @@
 	not
 	if-goto IF-COND2@L7
 	push this 1
-	push 4
+	push constant 4
 	sub
 	pop  this 1
 	goto IF-END@L7
 (IF-COND2@L7)
 	push else
 	push this 0
-	push 4
+	push constant 4
 	sub
 	pop  this 0
 (IF-END@L7)
@@ -224,7 +238,7 @@
 	not
 	not
 	if-goto IF-COND2@L8
-	push 1
+	push constant 1
 	pop  this 14
 	push this 10
 	pop  this 0
@@ -237,7 +251,7 @@
 	not
 	not
 	if-goto IF-COND2@L9
-	push 2
+	push constant 2
 	pop  this 14
 	push this 11
 	pop  this 0
@@ -250,7 +264,7 @@
 	not
 	not
 	if-goto IF-COND2@L10
-	push 3
+	push constant 3
 	pop  this 14
 	push this 12
 	pop  this 1
@@ -263,7 +277,7 @@
 	not
 	not
 	if-goto IF-COND2@L11
-	push 4
+	push constant 4
 	pop  this 14
 	push this 13
 	pop  this 1
@@ -271,65 +285,67 @@
 (IF-COND2@L11)
 (IF-END@L11)
 	call show 0
-	pop temp 0
+	pop  temp 0
 	push this 14
+	push constatnt 0
 	return
 
+function Ball.bounce 5
 	push this 2
-	push 10
+	push constant 10
 /
 	pop  local 5
 	push this 3
-	push 10
+	push constant 10
 /
 	pop  local 6
 	push argument 9
-	push 0
+	push constant 0
 	eq
 	not
 	if-goto IF-COND2@L12
-	push 10
+	push constant 10
 	pop  local 7
 	goto IF-END@L12
 (IF-COND2@L12)
 	push else
 	push this 2
-	push 0
+	push constant 0
 	lt
 	not
 	push argument 9
-	push 1
+	push constant 1
 	eq
 	and
 	push this 2
-	push 0
+	push constant 0
 	lt
 	push argument 9
-	push 1
+	push constant 1
 	neg
 	eq
 	and
 	or
 	not
 	if-goto IF-COND2@L13
-	push 20
+	push constant 20
 	pop  local 7
 	goto IF-END@L13
 (IF-COND2@L13)
 	push else
-	push 5
+	push constant 5
 	pop  local 7
 (IF-END@L13)
 (IF-END@L12)
 	push this 14
-	push 1
+	push constant 1
 	eq
 	not
 	if-goto IF-COND2@L14
-	push 506
+	push constant 506
 	pop  local 3
 	push local 6
-	push 50
+	push constant 50
 	neg
 *
 	push local 5
@@ -345,14 +361,14 @@
 (IF-COND2@L14)
 	push else
 	push this 14
-	push 2
+	push constant 2
 	eq
 	not
 	if-goto IF-COND2@L15
-	push 0
+	push constant 0
 	pop  local 3
 	push local 6
-	push 50
+	push constant 50
 *
 	push local 5
 /
@@ -367,14 +383,14 @@
 (IF-COND2@L15)
 	push else
 	push this 14
-	push 3
+	push constant 3
 	eq
 	not
 	if-goto IF-COND2@L16
-	push 250
+	push constant 250
 	pop  local 4
 	push local 5
-	push 25
+	push constant 25
 	neg
 *
 	push local 6
@@ -389,10 +405,10 @@
 	goto IF-END@L16
 (IF-COND2@L16)
 	push else
-	push 0
+	push constant 0
 	pop  local 4
 	push local 5
-	push 25
+	push constant 25
 *
 	push local 6
 /
@@ -409,6 +425,6 @@
 	push local 3
 	push local 4
 	call setDestination 2
-	pop temp 0
+	pop  temp 0
 	return
 

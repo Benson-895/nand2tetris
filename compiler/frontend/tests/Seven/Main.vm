@@ -1,9 +1,10 @@
-	push 1
-	push 2
-	push 3
+function Main.main 0
+	push constant 1
+	push constant 2
+	push constant 3
 *
 	add
 	call Output.printInt 1
-	pop temp 0
+	pop  temp 0
 	return
 
