@@ -52,31 +52,35 @@ static void get_varName(Engine *e, Variable *var)
 // ===============================
 //      FORWARD DECLARATIONS
 // ===============================
-bool compile_class(Engine *e, SymTable *classT, SymTable *methodT);
+bool compile_class(Engine *e, SymTable *classT, SymTable *subroutineT);
 static bool compile_class_var_dec(Engine *e, SymTable *classT,
         Variable *var, SegmentCounter *i);
-static bool compile_subroutine(Engine *e, SymTable *classT, SymTable *methodT,
+static bool compile_subroutine(Engine *e, SymTable *classT, SymTable *subroutineT,
         Variable *var, SegmentCounter *i, LabelCounter *lc,
         char* className);
-static bool compile_parameter_list(Engine *e, SymTable *methodT,
+static bool compile_parameter_list(Engine *e, SymTable *subroutineT,
         Variable *var, SegmentCounter *i);
-static bool compile_subroutine_body(Engine *e, SymTable *classT, SymTable *methodT,
+static bool compile_subroutine_body(Engine *e, SymTable *classT, SymTable *subroutineT,
         Variable *var, SegmentCounter *i, LabelCounter *lc,
-        char* className, char* functionName);
-static bool compile_var_dec(Engine *e, SymTable *methodT,
+        char* className, char* functionName, bool isMethod);
+static bool compile_var_dec(Engine *e, SymTable *subroutineT,
         Variable *var, SegmentCounter *i, unsigned *varCount);
 
-static bool compile_statements(Engine *e, SymTable *classT, SymTable *methodT, LabelCounter *lc);
-static bool compile_let(Engine *e, SymTable *classT, SymTable *methodT);
-static bool compile_if(Engine *e, SymTable *classT, SymTable *methodT, LabelCounter *lc);
-static bool compile_while(Engine *e, SymTable *classT, SymTable *methodT, LabelCounter *lc);
-static bool compile_do(Engine *e, SymTable *classT, SymTable *methodT);
-static bool compile_return(Engine *e, SymTable *classT, SymTable *methodT);
+static bool compile_statements(Engine *e, SymTable *classT, SymTable *subroutineT, LabelCounter *lc, 
+        char* className);
+static bool compile_let(Engine *e, SymTable *classT, SymTable *subroutineT, char* className);
+static bool compile_if(Engine *e, SymTable *classT, SymTable *subroutineT, LabelCounter *lc,
+        char* className);
+static bool compile_while(Engine *e, SymTable *classT, SymTable *subroutineT, LabelCounter *lc,
+        char* className);
+static bool compile_do(Engine *e, SymTable *classT, SymTable *subroutineT, char* className);
+static bool compile_return(Engine *e, SymTable *classT, SymTable *subroutineT, char* className);
 
-static bool compile_term(Engine *e, SymTable *classT, SymTable *methodT);
-static bool compile_expression(Engine *e, SymTable *classT, SymTable *methodT);
-static bool compile_expression_list(Engine *e, SymTable *classT, SymTable *methodT, int *n);
-static bool compile_subroutine_call(Engine *e, SymTable *classT, SymTable *methodT);
+static bool compile_term(Engine *e, SymTable *classT, SymTable *subroutineT, char* className);
+static bool compile_expression(Engine *e, SymTable *classT, SymTable *subroutineT, char* className);
+static bool compile_expression_list(Engine *e, SymTable *classT, SymTable *subroutineT, int *n,
+        char* className);
+static bool compile_subroutine_call(Engine *e, SymTable *classT, SymTable *subroutineT, char* className);
 
 
 
@@ -93,7 +97,7 @@ static bool is_keyword_const(Engine *e)
 
 // integerConst | stringConst | keywordConst | '(' expression ')' | unaryOp term |
 // subroutineCall | varName '[' expression ']'
-static bool compile_term(Engine *e, SymTable *classT, SymTable *methodT)
+static bool compile_term(Engine *e, SymTable *classT, SymTable *subroutineT, char* className)
 {
     // integerconst stringconst keywordconst
     if (engine_check_type(e, INT_CONST) ||
@@ -107,7 +111,7 @@ static bool compile_term(Engine *e, SymTable *classT, SymTable *methodT)
     {
         // advance '('
         engine_advance(e);
-        if (!compile_expression(e, classT, methodT)) return false;
+        if (!compile_expression(e, classT, subroutineT, className)) return false;
         if (!engine_expect_symbol(e, ')')) return false;
     }
     else if (engine_check_type(e, SYMBOL) &&
@@ -115,7 +119,7 @@ static bool compile_term(Engine *e, SymTable *classT, SymTable *methodT)
     {
         Token toktmp = e->currentToken;
         engine_advance(e);
-        if (!compile_term(e, classT, methodT)) return false;
+        if (!compile_term(e, classT, subroutineT, className)) return false;
         if (*toktmp.start == '-') fprintf(e->out, "\tneg\n");
         else fprintf(e->out, "\tnot\n");
     }
@@ -123,19 +127,19 @@ static bool compile_term(Engine *e, SymTable *classT, SymTable *methodT)
     else if (engine_check_type(e, IDENTIFIER) &&
                 ((engine_peek_next_char(e) == '.') || (engine_peek_next_char(e) == '(')))
     {
-        if (!compile_subroutine_call(e, classT, methodT)) return false;
+        if (!compile_subroutine_call(e, classT, subroutineT, className)) return false;
     }
     //varname or varname[expression]
     else if (engine_check_type(e, IDENTIFIER))
     {
         fprintf(e->out, "\tpush ");
-        lookup_and_print_var(methodT, classT,
+        lookup_and_print_var(subroutineT, classT,
                 e->currentToken.start, e->sc.current - e->currentToken.start, e->out);
         engine_advance(e);
         if (engine_check_symbol(e, '['))
         {
             engine_advance(e);
-            if (!compile_expression(e, classT, methodT)) return false;
+            if (!compile_expression(e, classT, subroutineT, className)) return false;
             if (!engine_expect_symbol(e, ']')) return false;
         }
     }
@@ -163,16 +167,16 @@ static bool is_operator(char c)
 }
 
 // term (op term)*
-static bool compile_expression(Engine *e, SymTable *classT, SymTable *methodT)
+static bool compile_expression(Engine *e, SymTable *classT, SymTable *subroutineT, char* className)
 {
-    if (!compile_term(e, classT, methodT)) return false;
+    if (!compile_term(e, classT, subroutineT, className)) return false;
 
     while (engine_check_type(e, SYMBOL) && is_operator(*e->currentToken.start))
     {
         // print the operator
         Token toktmp = e->currentToken;
         engine_advance(e);
-        if (!compile_term(e, classT, methodT)) return false;
+        if (!compile_term(e, classT, subroutineT, className)) return false;
         print_token(&toktmp, e->out);
     }
 
@@ -180,7 +184,8 @@ static bool compile_expression(Engine *e, SymTable *classT, SymTable *methodT)
 }
 
 // (expression ( ',' expression)* )?
-static bool compile_expression_list(Engine *e, SymTable *classT, SymTable *methodT, int *n)
+static bool compile_expression_list(Engine *e, SymTable *classT, SymTable *subroutineT, int *n, 
+        char* className)
 {
 
     // empty expression list
@@ -189,20 +194,45 @@ static bool compile_expression_list(Engine *e, SymTable *classT, SymTable *metho
         return true;
     }
 
-    if (!compile_expression(e, classT, methodT)) return false;
+    if (!compile_expression(e, classT, subroutineT, className)) return false;
     (*n)++;
     while (engine_check_symbol(e, ','))
     {
         engine_advance(e);
-        if (!compile_expression(e, classT, methodT)) return false;
+        if (!compile_expression(e, classT, subroutineT, className)) return false;
         (*n)++;
     }
 
     return true;
 }
 
-// subroutineName '(' expressionList ')' | (className/variableName) '.' subroutineName
-static bool compile_subroutine_call(Engine *e, SymTable *classT, SymTable *methodT)
+/* subroutineName '(' expressionList ')' | (className/variableName) '.' subroutineName
+ *
+ * should be in a do or let statement
+ * it should also, be of the format func(), classname.func() or varname.func()
+ *
+ * CASE func()
+ *  The compiler pre-appends its class's name and a '.' to become classname.func
+ *  The class name is obtained in 'compile_class'
+ *  --------- VM ---------
+ *      push pointer 0
+ *      call className.func 1
+ *
+ *
+ * CASE string.func()
+ *  the compiler searches for the string before '.' in the symbol tables
+ *  if found it is a variable name (it should be a local variable) and it is replaced
+ *   with its type (from the symbol tables) which should be its class name
+ *   --------- VM ---------
+ *      push segment i
+ *      call type.func 1
+ *
+ *  if not found, it is a class name and hence printed as is in the .vm file with no push statement
+ *   --------- VM ---------
+ *      call classname.func 
+ *
+*/
+static bool compile_subroutine_call(Engine *e, SymTable *classT, SymTable *subroutineT, char* className)
 {
     if (!engine_check_type(e, IDENTIFIER))
     {
@@ -212,9 +242,25 @@ static bool compile_subroutine_call(Engine *e, SymTable *classT, SymTable *metho
     Token toktmp1 = e->currentToken;
     engine_advance(e);
 
-    Token toktmp2 = {0};
-    if (engine_check_symbol(e, '.'))
+    int nVars = 0, nArgs = 0;
+    Token toktmp2   = {0};
+    int x           = -1;
+    bool isMethod   = engine_check_symbol(e, '.');
+    if (isMethod)
     {
+        if ((x=lookup_SymTable(subroutineT, toktmp1.start, toktmp1.size)) != -1)
+        {
+            fprintf(e->out, "\tpush %s %d\n", varKinds[subroutineT->variables[x].kind], 
+                    subroutineT->variables[x].num);
+            nArgs++;
+        }
+        else if ((x = lookup_SymTable(classT, toktmp1.start, toktmp1.size)) != -1)
+        {
+            fprintf(e->out, "\tpush %s %d\n", varKinds[classT->variables[x].kind],
+                    classT->variables[x].num);
+            nArgs++;
+        }
+
         engine_advance(e);
         if (!engine_check_type(e, IDENTIFIER))
         {
@@ -225,19 +271,34 @@ static bool compile_subroutine_call(Engine *e, SymTable *classT, SymTable *metho
         toktmp2 = e->currentToken;
         engine_advance(e);
     }
+    else
+        fprintf(e->out, "\tpush pointer 0\n");
 
-    int n = 0;
     if (!engine_expect_symbol(e, '(')) return false;
-    if (!compile_expression_list(e, classT, methodT, &n)) return false;
+    if (!compile_expression_list(e, classT, subroutineT, &nVars, className)) return false;
     if (!engine_expect_symbol(e, ')')) return false;
 
+
+
     // TODO: better printing function
-    fprintf(e->out, "\tcall %.*s", toktmp1.size, toktmp1.start);
-    if (toktmp2.start)
+    if (isMethod)
     {
-        fprintf(e->out, ".%.*s", toktmp2.size, toktmp2.start);
+        // the first token is a variable name and it exists in the symbol tables.
+        if (x > -1)
+            fprintf(e->out, "\tcall %.*s.%.*s", 
+                    subroutineT->variables[x].typeSize, subroutineT->variables[x].type, 
+                    toktmp2.size, toktmp2.start);
+        // the first token is a class name and it does not exist in the symbol tables.
+        else
+            fprintf(e->out, "\tcall %.*s.%.*s", 
+                    toktmp1.size, toktmp1.start, 
+                    toktmp2.size, toktmp2.start);
     }
-    fprintf(e->out," %d\n", n);
+    else
+    {
+        fprintf(e->out, "\tcall %s.%.*s", className, toktmp1.size, toktmp1.start);
+    }
+    fprintf(e->out," %d\n", nVars + nArgs);
 
     return true;
 }
@@ -252,7 +313,7 @@ static bool compile_subroutine_call(Engine *e, SymTable *classT, SymTable *metho
  *      compileExpression(s)
  *      'pop var' (search for var in the symbol tables)
  */ 
-static bool compile_let(Engine *e, SymTable *classT, SymTable *methodT)
+static bool compile_let(Engine *e, SymTable *classT, SymTable *subroutineT, char* className)
 {
 
     engine_advance(e);
@@ -272,17 +333,17 @@ static bool compile_let(Engine *e, SymTable *classT, SymTable *methodT)
     {
         engine_advance(e);
 
-        if (!compile_expression(e, classT, methodT)) return false;
+        if (!compile_expression(e, classT, subroutineT, className)) return false;
 
         if (!engine_expect_symbol(e, ']')) return false;
     }
 
     if (!engine_expect_symbol(e, '=')) return false;
-    if (!compile_expression(e, classT, methodT)) return false;
+    if (!compile_expression(e, classT, subroutineT, className)) return false;
     if (!engine_expect_symbol(e, ';')) return false;
 
     fprintf(e->out, "\tpop  ");
-    lookup_and_print_var(methodT, classT,
+    lookup_and_print_var(subroutineT, classT,
                 toktmp.start, toktmp.size, e->out);
     return  true;
 }
@@ -299,7 +360,8 @@ static bool compile_let(Engine *e, SymTable *classT, SymTable *methodT)
  *      compileStatements
  * 'Label L2'
  */
-static bool compile_if(Engine *e, SymTable *classT, SymTable *methodT, LabelCounter *lc)
+static bool compile_if(Engine *e, SymTable *classT, SymTable *subroutineT, LabelCounter *lc, 
+        char* className)
 {
     // if
     engine_advance(e);
@@ -307,14 +369,14 @@ static bool compile_if(Engine *e, SymTable *classT, SymTable *methodT, LabelCoun
     int ifltmp = lc->ifL++;
     // '(' expression ')'
     if (!engine_expect_symbol(e, '(')) return false;
-    if (!compile_expression(e, classT, methodT)) return false;
+    if (!compile_expression(e, classT, subroutineT, className)) return false;
     if (!engine_expect_symbol(e, ')')) return false;
    
     fprintf(e->out, "\tnot\n" "\tif-goto IF-COND2@L%d\n", ifltmp);
     
     // '{' statements '}'
     if (!engine_expect_symbol(e, '{')) return false;
-    if (!compile_statements(e, classT, methodT, lc)) return false;
+    if (!compile_statements(e, classT, subroutineT, lc, className)) return false;
     if (!engine_expect_symbol(e, '}')) return false;
 
     fprintf(e->out, "\tgoto IF-END@L%d\n" "(IF-COND2@L%d)\n", ifltmp, ifltmp);
@@ -327,7 +389,7 @@ static bool compile_if(Engine *e, SymTable *classT, SymTable *methodT, LabelCoun
         engine_advance(e);
        // '{' statements '}'
         if (!engine_expect_symbol(e, '{')) return false;
-        if (!compile_statements(e, classT, methodT, lc)) return false;
+        if (!compile_statements(e, classT, subroutineT, lc, className)) return false;
         if (!engine_expect_symbol(e, '}')) return false;
     }
 
@@ -347,7 +409,8 @@ static bool compile_if(Engine *e, SymTable *classT, SymTable *methodT, LabelCoun
  *      goto L1
  * Label L2
  */
-static bool compile_while(Engine *e, SymTable *classT, SymTable *methodT, LabelCounter *lc)
+static bool compile_while(Engine *e, SymTable *classT, SymTable *subroutineT, LabelCounter *lc, 
+        char* className)
 {
     // while
     engine_advance(e);
@@ -356,13 +419,13 @@ static bool compile_while(Engine *e, SymTable *classT, SymTable *methodT, LabelC
     fprintf(e->out, "(WHILE-COND@L%d)\n", whileLtmp);
     // '(' expression ')'
     if (!engine_expect_symbol(e, '(')) return false;
-    if (!compile_expression(e, classT, methodT)) return false;
+    if (!compile_expression(e, classT, subroutineT, className)) return false;
     if (!engine_expect_symbol(e, ')')) return false;
     fprintf(e->out, "\tnot\n" "\tif-goto WHILE-END@L%d\n", whileLtmp);
 
     // '{' statements '}'
     if (!engine_expect_symbol(e, '{')) return false;
-    if (!compile_statements(e, classT, methodT, lc)) return false;
+    if (!compile_statements(e, classT, subroutineT, lc, className)) return false;
     if (!engine_expect_symbol(e, '}')) return false;
     fprintf(e->out, "\tgoto WHILE-COND@L%d\n" "(WHILE-END@L%d)\n", whileLtmp, whileLtmp);
 
@@ -375,13 +438,13 @@ static bool compile_while(Engine *e, SymTable *classT, SymTable *methodT, LabelC
  *      compileExpression(s)
  *      'pop  temp 0'
  */
-static bool compile_do(Engine *e, SymTable *classT, SymTable *methodT)
+static bool compile_do(Engine *e, SymTable *classT, SymTable *subroutineT, char* className)
 {
 
     // print do keyword
     engine_advance(e);
 
-    if (!compile_subroutine_call(e, classT, methodT)) return false;
+    if (!compile_subroutine_call(e, classT, subroutineT, className)) return false;
 
     if (!engine_expect_symbol(e, ';')) return false;
 
@@ -403,7 +466,7 @@ static bool compile_do(Engine *e, SymTable *classT, SymTable *methodT)
  *
  *      return
  */
-static bool compile_return(Engine *e, SymTable *classT, SymTable *methodT)
+static bool compile_return(Engine *e, SymTable *classT, SymTable *subroutineT, char* className)
 {
 
     // print return keyword
@@ -416,11 +479,13 @@ static bool compile_return(Engine *e, SymTable *classT, SymTable *methodT)
             fprintf(e->out, "\tpush pointer 0\n");
             engine_advance(e);
         }
-        else if (compile_expression(e, classT, methodT))
-            fprintf(e->out, "\tpush constatnt 0\n");
         else 
-            return false;
+            if (!compile_expression(e, classT, subroutineT, className))
+                    return false;
     }
+    else
+        fprintf(e->out, "\tpush constant 0\n");
+
     if (!engine_expect_symbol(e, ';')) return false;
     fprintf(e->out, "\treturn\n\n");
     return true;
@@ -428,21 +493,22 @@ static bool compile_return(Engine *e, SymTable *classT, SymTable *methodT)
 
 // statements -> statement*
 // statement  -> letStatement | doStatement | ifStatement | whileStatement | returnStatement
-static bool compile_statements(Engine *e, SymTable *classT, SymTable *methodT, LabelCounter *lc)
+static bool compile_statements(Engine *e, SymTable *classT, SymTable *subroutineT, LabelCounter *lc, 
+        char* className)
 {
 
     while (engine_check_type(e, KEYWORD))
     {
         if (engine_check_keyword(e, "let"))
-                {if (!compile_let(e, classT, methodT))    return false;}
+                {if (!compile_let(e, classT, subroutineT, className))    return false;}
         else if (engine_check_keyword(e, "do"))
-                {if (!compile_do(e, classT, methodT))     return false;}
+                {if (!compile_do(e, classT, subroutineT, className))     return false;}
         else if (engine_check_keyword(e, "if"))
-                {if (!compile_if(e, classT, methodT, lc))     return false;}
+                {if (!compile_if(e, classT, subroutineT, lc, className))     return false;}
         else if (engine_check_keyword(e, "while"))
-                {if (!compile_while(e, classT, methodT, lc))  return false;}
+                {if (!compile_while(e, classT, subroutineT, lc, className))  return false;}
         else if (engine_check_keyword(e, "return"))
-                {if (!compile_return(e, classT, methodT)) return false;}
+                {if (!compile_return(e, classT, subroutineT, className)) return false;}
         else
             break;
     }
@@ -455,7 +521,7 @@ static bool compile_statements(Engine *e, SymTable *classT, SymTable *methodT, L
 //      PROGRAM STRUCTURE
 // ============================
 // 'var' type varName (',' varName)* ';'
-static bool compile_var_dec(Engine *e, SymTable *methodT,
+static bool compile_var_dec(Engine *e, SymTable *subroutineT,
         Variable *var, SegmentCounter *i, unsigned *varCount)
 {
     var->kind = LOCAL;
@@ -481,7 +547,7 @@ static bool compile_var_dec(Engine *e, SymTable *methodT,
     {
         get_varName(e, var);
         engine_advance(e);
-        append(methodT, var, &i->locali);
+        append(subroutineT, var, &i->locali);
     }
     else
     {
@@ -499,7 +565,7 @@ static bool compile_var_dec(Engine *e, SymTable *methodT,
         {
             get_varName(e, var);
             engine_advance(e);
-            append(methodT, var, &i->locali);
+            append(subroutineT, var, &i->locali);
         }
         else
         {
@@ -517,9 +583,9 @@ static bool compile_var_dec(Engine *e, SymTable *methodT,
 }
 
 // '{' varDec* statements '}'
-static bool compile_subroutine_body(Engine *e, SymTable *classT, SymTable *methodT,
+static bool compile_subroutine_body(Engine *e, SymTable *classT, SymTable *subroutineT,
         Variable *var, SegmentCounter *i, LabelCounter *lc,
-        char* className, char* functionName)
+        char* className, char* functionName, bool isMethod)
 {
 
     if (!engine_expect_symbol(e, '{')) return false;
@@ -527,34 +593,36 @@ static bool compile_subroutine_body(Engine *e, SymTable *classT, SymTable *metho
     unsigned varCount = 0;
     // zero or more variables
     while (engine_check_keyword(e, "var"))
-        if (!compile_var_dec(e, methodT, var, i, &varCount)) return false;
+        if (!compile_var_dec(e, subroutineT, var, i, &varCount)) return false;
 
     fprintf(e->out, "function %s.%s %d\n", className, functionName, varCount);
 
+    if (isMethod)
+    {
+        fprintf(e->out, "\tpush argument 0\n" "\tpop  pointer 0\n");
+    }
     /* in the case of a constructor the function name is 'new'
      *
      * this prints the VM code for allocating memory for an objects members 
      * ('feild' and/or 'static')
-     *
-     *
      */
-    if (strcmp(functionName, "new") == 0)
+    else if (strcmp(functionName, "new") == 0)
     {
         fprintf(e->out, "\tpush constant %d\n" 
                 "\tcall Memory.alloc 1\n"
                 "\tpop  pointer 0\n", 
                 i->thisi);
     }
+    
+    if (!compile_statements(e, classT, subroutineT, lc, className)) return false;
 
-     if (!compile_statements(e, classT, methodT, lc)) return false;
-
-   if (!engine_expect_symbol(e, '}')) return false;
+    if (!engine_expect_symbol(e, '}')) return false;
 
     return true;
 }
 
 // (type name) (',' type name)*?
-static bool compile_parameter_list(Engine *e, SymTable *methodT,
+static bool compile_parameter_list(Engine *e, SymTable *subroutineT,
         Variable *var, SegmentCounter *i)
 {
 
@@ -589,7 +657,7 @@ static bool compile_parameter_list(Engine *e, SymTable *methodT,
             return false;
         }
 
-        append(methodT, var, &i->argumenti);
+        append(subroutineT, var, &i->argumenti);
         if (!engine_check_symbol(e, ')'))
             if(!engine_expect_symbol(e, ',')) return false;
     }
@@ -609,26 +677,36 @@ static bool compile_parameter_list(Engine *e, SymTable *methodT,
 *
 * this becomes 
 * ------- VM ---------
-* 'function className.subroutineName localVarCount'
-*       compileStatement(s)
+*   'function className.subroutineName localVarCount'
+*           compileStatement(s)
 *
 * if the subroutine is a constructor
 * ------- VM ---------
-* 'function className.subroutineName localVarCount'
+*   'function className.subroutineName localVarCount'
 *       push constant thisCount
 *       call Memory.alloc 1
 *       pop pointer 0
 *       compileStatement(s)
 *
+* if the subroutine is a method 
+* ------- VM ---------
+*    'function className.subroutineName localVarCount'
+*       pop  argument 0
+*       push pointer 0
+*
 * the above code has been implemented in compile_subroutine_body 
 * because it has to be printed after 'function className.subroutineName localVarCount'
 * which can only be fully figured out after 'compile_var_dec' and before 'compile_statements'
-* all of which are in 'compile_subroutine_body'
+*
+* Note that for every subroutine (constructor, method, funcition) declared in a file, 
+* the compiler pre-appends its class name-which is also the file name-and '.'. This is also in 
+* 'compile_subroutine_body
 */
-static bool compile_subroutine(Engine *e, SymTable *classT, SymTable *methodT,
+static bool compile_subroutine(Engine *e, SymTable *classT, SymTable *subroutineT,
         Variable *var, SegmentCounter *i, LabelCounter *lc, 
         char* className)
 {
+    bool isMethod = (e->currentToken.start[0] == 'm') ? true : false;
     engine_advance(e);
 
     // TODO: Make a function for checking the type
@@ -654,11 +732,11 @@ static bool compile_subroutine(Engine *e, SymTable *classT, SymTable *methodT,
 
     if (!engine_expect_symbol(e, '(')) goto free_function_name;
 
-    if (!compile_parameter_list(e, methodT, var, i)) goto free_function_name;
+    if (!compile_parameter_list(e, subroutineT, var, i)) goto free_function_name;
 
     if (!engine_expect_symbol(e, ')')) goto free_function_name;
 
-    if (!compile_subroutine_body(e, classT, methodT, var, i, lc, className, functionName))
+    if (!compile_subroutine_body(e, classT, subroutineT, var, i, lc, className, functionName, isMethod))
         goto free_function_name;
 
     free(functionName);
@@ -727,7 +805,7 @@ static bool compile_class_var_dec(Engine *e, SymTable *classT,
 
 
 // 'class' className '{' classVarDec* subroutineDec* '}'
-bool compile_class(Engine *e, SymTable *classT, SymTable *methodT)
+bool compile_class(Engine *e, SymTable *classT, SymTable *subroutineT)
 {
     // grab the first token
     // this should be the first token
@@ -763,17 +841,21 @@ bool compile_class(Engine *e, SymTable *classT, SymTable *methodT)
         if (!compile_class_var_dec(e, classT, &var, &i)) goto free;
 
 
-
     // methods and funcs
     var = make_variable("this", 4, className, strlen(className), ARGUMENT);
-    append(methodT, &var, &i.argumenti);
     // if lablel counter
     LabelCounter labelCounter = {.ifL=0, .whileL=0};
     while (engine_check_keyword(e, "constructor") ||
                 engine_check_keyword(e, "method")      ||
                 engine_check_keyword(e, "function"))
-        if(!compile_subroutine(e, classT, methodT, &var, &i, &labelCounter, className))
+    {
+        recycle_SymTable(subroutineT);
+        i.argumenti = 0;
+        i.locali    = 0;
+        if (engine_check_keyword(e, "method")) append(subroutineT, &var, &i.argumenti);
+        if(!compile_subroutine(e, classT, subroutineT, &var, &i, &labelCounter, className))
             goto free;
+    }
 
 
 

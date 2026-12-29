@@ -2,24 +2,30 @@ function Square.new 0
 	push constant 3
 	call Memory.alloc 1
 	pop  pointer 0
-	push argument 1
+	push argument 0
 	pop  this 0
-	push argument 2
+	push argument 1
 	pop  this 1
-	push argument 3
+	push argument 2
 	pop  this 2
-	call draw 0
+	push pointer 0
+	call Square.draw 0
 	pop  temp 0
 	push pointer 0
 	return
 
 function Square.dispose 0
+	push argument 0
+	pop  pointer 0
 	push constant this
 	call Memory.deAlloc 1
 	pop  temp 0
+	push constant 0
 	return
 
 function Square.draw 0
+	push argument 0
+	pop  pointer 0
 	push constant true
 	call Screen.setColor 1
 	pop  temp 0
@@ -33,9 +39,12 @@ function Square.draw 0
 	add
 	call Screen.drawRectangle 4
 	pop  temp 0
+	push constant 0
 	return
 
 function Square.erase 0
+	push argument 0
+	pop  pointer 0
 	push constant false
 	call Screen.setColor 1
 	pop  temp 0
@@ -49,9 +58,12 @@ function Square.erase 0
 	add
 	call Screen.drawRectangle 4
 	pop  temp 0
+	push constant 0
 	return
 
 function Square.incSize 0
+	push argument 0
+	pop  pointer 0
 	push this 1
 	push this 2
 	add
@@ -65,39 +77,49 @@ function Square.incSize 0
 	and
 	not
 	if-goto IF-COND2@L0
-	call erase 0
+	push pointer 0
+	call Square.erase 0
 	pop  temp 0
 	push this 2
 	push constant 2
 	add
 	pop  this 2
-	call draw 0
+	push pointer 0
+	call Square.draw 0
 	pop  temp 0
 	goto IF-END@L0
 (IF-COND2@L0)
 (IF-END@L0)
+	push constant 0
 	return
 
 function Square.decSize 0
+	push argument 0
+	pop  pointer 0
 	push this 2
 	push constant 2
 	gt
 	not
 	if-goto IF-COND2@L1
-	call erase 0
+	push pointer 0
+	call Square.erase 0
 	pop  temp 0
 	push this 2
 	push constant 2
 	sub
 	pop  this 2
-	call draw 0
+	push pointer 0
+	call Square.draw 0
 	pop  temp 0
 	goto IF-END@L1
 (IF-COND2@L1)
 (IF-END@L1)
+	push constant 0
 	return
 
 function Square.moveUp 0
+	push argument 0
+	pop  pointer 0
 	push this 1
 	push constant 1
 	gt
@@ -140,9 +162,12 @@ function Square.moveUp 0
 	goto IF-END@L2
 (IF-COND2@L2)
 (IF-END@L2)
+	push constant 0
 	return
 
 function Square.moveDown 0
+	push argument 0
+	pop  pointer 0
 	push this 1
 	push this 2
 	add
@@ -187,9 +212,12 @@ function Square.moveDown 0
 	goto IF-END@L3
 (IF-COND2@L3)
 (IF-END@L3)
+	push constant 0
 	return
 
 function Square.moveLeft 0
+	push argument 0
+	pop  pointer 0
 	push this 0
 	push constant 1
 	gt
@@ -232,9 +260,12 @@ function Square.moveLeft 0
 	goto IF-END@L4
 (IF-COND2@L4)
 (IF-END@L4)
+	push constant 0
 	return
 
 function Square.moveRight 0
+	push argument 0
+	pop  pointer 0
 	push this 0
 	push this 2
 	add
@@ -279,5 +310,6 @@ function Square.moveRight 0
 	goto IF-END@L5
 (IF-COND2@L5)
 (IF-END@L5)
+	push constant 0
 	return
 

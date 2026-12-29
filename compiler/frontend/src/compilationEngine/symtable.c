@@ -7,7 +7,7 @@
 #include "../compilationEngine.h"
 
 const char* varKinds[]  = { "this", "static", "local", "argument" };
-const char* sysTypes[2] = { "class", "method" };
+const char* sysTypes[2] = { "class", "subroutine" };
 
 Variable make_variable(char* name, unsigned nameSize, char* type, size_t typeSize, varKind kind)
 {
@@ -31,14 +31,6 @@ void printV(Variable *var)
             );
 }
 
-void printV0(Variable *var)
-{
-    printf("\tname:[this], type:[%s], kind[argument], num[%d]\n",
-            var->type,
-            var->num
-          );
-}
-
 SymTable make_SymTable(SymType type) 
 {
     return (SymTable) {
@@ -49,37 +41,34 @@ SymTable make_SymTable(SymType type)
     };
 }
 
-void recycle_SymTable(SymTable *syt)
+void recycle_SymTable(SymTable *sym)
 {
-    syt->count = 0;
-    syt->size  = 0;
+    sym->count = 0;
+    sym->size  = 0;
 }
 
-void delete_SymTable(SymTable *syt)
+void delete_SymTable(SymTable *sym)
 {
-    free(syt->variables);
-    syt->count = 0;
-    syt->size  = 0;
+    free(sym->variables);
+    sym->count = 0;
+    sym->size  = 0;
 }
 
-void printT(SymTable *syt)
+void printT(SymTable *sym)
 {
     printf("===================================\n");
-    printf("\t%s levle table\n", sysTypes[syt->type]);
+    printf("\t%s levle table\n", sysTypes[sym->type]);
     printf("===================================\n");
     printf("Variables: \n");
-    if (syt->variables || (syt->count == 0))
+    if (sym->variables || (sym->count == 0))
     {
-        size_t i = 0;
-        if (syt->type == METHOD)
-            printV0(&syt->variables[i++]);
-        for (; i < syt->count; i++)
-            printV(&syt->variables[i]);
+        for (size_t i=0; i < sym->count; i++)
+            printV(&sym->variables[i]);
     }
     else 
         printf("\tnone\n");
 
-    printf("\ncount:[%zu], size:[%zu]\n", syt->count, syt->size);
+    printf("\ncount:[%zu], size:[%zu]\n", sym->count, sym->size);
     printf("-----------------------------------\n\n\n\n");
 }
 
@@ -89,75 +78,75 @@ void error_SymTable(SymType type, const char* msg)
     fprintf(stderr, "\033[31m" "[ERROR] : %s table : %s\n", sysTypes[type], msg);
 }
 
-bool grow_SymTable(SymTable *syt)
+bool grow_SymTable(SymTable *sym)
 {
-    size_t newSize = (syt->size == 0) ? 8 : syt->size * 2;
-    Variable *tempVars = realloc(syt->variables, sizeof(Variable) * newSize);
+    size_t newSize = (sym->size == 0) ? 8 : sym->size * 2;
+    Variable *tempVars = realloc(sym->variables, sizeof(Variable) * newSize);
     if (!tempVars)
     {
-        error_SymTable(syt->type, "Resizing");
+        error_SymTable(sym->type, "Resizing");
         return false;
     }
 
-    syt->variables = tempVars;
-    syt->size = newSize;
+    sym->variables = tempVars;
+    sym->size = newSize;
     return true;
 }
 
-bool append(SymTable *syt, Variable *var, unsigned *i)
+bool append(SymTable *sym, Variable *var, unsigned *i)
 {
-    if (syt->count >= syt->size)
+    if (sym->count >= sym->size)
     {
-        if (!grow_SymTable(syt)) 
+        if (!grow_SymTable(sym)) 
         {
-            error_SymTable(syt->type, "Adding a variable");
+            error_SymTable(sym->type, "Adding a variable");
             fprintf(stderr, "\033[33m" "Variable entry\t --> " "\033[0m");
             printV(var);
             return false;
         }
     }
 
-    syt->variables[syt->count].name     = var->name;
-    syt->variables[syt->count].nameSize = var->nameSize;
-    syt->variables[syt->count].type     = var->type;
-    syt->variables[syt->count].typeSize = var->typeSize;
-    syt->variables[syt->count].kind     = var->kind;
-    syt->variables[syt->count].num      = (*i)++;
-    syt->count++;
+    sym->variables[sym->count].name     = var->name;
+    sym->variables[sym->count].nameSize = var->nameSize;
+    sym->variables[sym->count].type     = var->type;
+    sym->variables[sym->count].typeSize = var->typeSize;
+    sym->variables[sym->count].kind     = var->kind;
+    sym->variables[sym->count].num      = (*i)++;
+    sym->count++;
     return true;
 }
 
-int lookup_SymTable(SymTable *syt, char* varName, int nameSize)
+int lookup_SymTable(SymTable *sym, char* varName, int nameSize)
 {
  //   printf("\033[32m" "searching for ['%.*s']\n" "\033[0m", nameSize, varName);
-    if (!syt->variables || syt->count <= 0) return -1;
-    for (size_t i = 0; i < syt->count; i++)
+    if (!sym->variables || sym->count <= 0) return -1;
+    for (size_t i = 0; i < sym->count; i++)
     {
-        if ((syt->variables[i].nameSize == nameSize)  &&
-                (strncmp(syt->variables[i].name, varName, syt->variables[i].nameSize) == 0))
+        if ((sym->variables[i].nameSize == nameSize)  &&
+                (strncmp(sym->variables[i].name, varName, sym->variables[i].nameSize) == 0))
             return (int) i;
     }
 
     return -1;
 }
 
-bool lookup_and_print_var(SymTable *methodT, SymTable *classT,
+int lookup_and_print_var(SymTable *subroutineT, SymTable *classT,
         char* varName, int nameSize,
         FILE *outfile)
 {
-    if (methodT->type != METHOD || classT->type != CLASS_)
+    if (subroutineT->type != SUBROUTINE || classT->type != CLASS_)
     {
         fprintf(stderr, "\033[30m" "[ERROR] : lookup_var : USAGE : <method table>, <class table>, ...\n" "\033[0m");
         return false;
     }
 
     int x = 0;
-    if ((x = lookup_SymTable(methodT, varName, nameSize)) != -1)
+    if ((x = lookup_SymTable(subroutineT, varName, nameSize)) != -1)
     {
-        fprintf(outfile, "%s %d\n", varKinds[methodT->variables[x].kind], 
-                methodT->variables[x].num);
-//        printf("Method Table    -->");
-//        printV(&methodT->variables[x]);
+       fprintf(outfile, "%s %d\n", varKinds[subroutineT->variables[x].kind], 
+                subroutineT->variables[x].num);
+//        printf("Subroutine Table    -->");
+//        printV(&subroutineT->variables[x]);
         return true;
     }
     else if ((x = lookup_SymTable(classT, varName, nameSize)) != -1)
@@ -169,9 +158,9 @@ bool lookup_and_print_var(SymTable *methodT, SymTable *classT,
         return true;
     }
        
-    error_SymTable(METHOD, "Variable not found");
-    error_SymTable(CLASS_, "Variable not found");
-    fprintf(stderr, "\033[33m" "[ERROR] : Unknown variable : '%.*s' \033[0m\n", (unsigned) nameSize, varName);
+//    error_SymTable(METHOD, "Variable not found");
+//    error_SymTable(CLASS_, "Variable not found");
+//    fprintf(stderr, "\033[33m" "[ERROR] : Unknown variable : '%.*s' \033[0m\n", (unsigned) nameSize, varName);
     return false;
 }
 

@@ -128,31 +128,32 @@ function Main.main 3
 	pop  temp 0
 	call Output.println 0
 	pop  temp 0
+	push constant 0
 	return
 
 function Main.double 0
-	push local 0
+	push argument 0
 	push constant 2
 *
-	push constatnt 0
 	return
 
 function Main.fill 0
 (WHILE-COND@L0)
-	push argument 3
+	push argument 1
 	push constant 0
 	gt
 	not
 	if-goto WHILE-END@L0
-	push argument 3
+	push argument 1
 	push constant 1
 	sub
-	pop  argument 3
-	push argument 3
+	pop  argument 1
+	push argument 1
 	push constant 3
 	call Array.new 1
-	pop  local 0
+	pop  argument 0
 	goto WHILE-COND@L0
 (WHILE-END@L0)
+	push constant 0
 	return
 

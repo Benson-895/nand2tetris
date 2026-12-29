@@ -47,7 +47,7 @@ typedef struct
 typedef enum
 {
     CLASS_,
-    METHOD                  // subroutine level.
+    SUBROUTINE                  // subroutine level.
 } SymType;
 
 extern const char* sysTypes[2];
@@ -110,11 +110,12 @@ bool compile_class(Engine *e, SymTable *classTable, SymTable *methodTable);
 // =====================
 Variable make_variable(char* name, unsigned nameSize, char* type, size_t typeSize, varKind kind);
 SymTable make_SymTable(SymType type);
-void recycle_SymTable(SymTable *syt);
-void delete_SymTable(SymTable *syt);
-void printT(SymTable *syt);     // print system table
-bool append(SymTable *syt, Variable *var, unsigned *i);
-bool lookup_and_print_var(SymTable *methodT, SymTable *classT, char* varName, int nameSize, FILE *outfile);
+void recycle_SymTable(SymTable *sym);
+void delete_SymTable(SymTable *sym);
+void printT(SymTable *sym);     // print system table
+bool append(SymTable *sym, Variable *var, unsigned *i);
+int lookup_SymTable(SymTable *sym, char* varName, int nameSize);
+int lookup_and_print_var(SymTable *methodT, SymTable *classT, char* varName, int nameSize, FILE *outfile);
 
 
 #endif

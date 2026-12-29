@@ -78,7 +78,7 @@ terminate2:
 }
 
 bool process_file(const char *jackFilePath, Engine *e, 
-        SymTable *classTable, SymTable *methodTable)
+        SymTable *classTable, SymTable *subroutineTable)
 {
     char *jackFile = copy_file(jackFilePath);
     if (jackFile == NULL) return false; // failed to copy file 
@@ -91,11 +91,11 @@ bool process_file(const char *jackFilePath, Engine *e,
 
     init_Scanner(jackFile, &e->sc);
     recycle_SymTable(classTable);
-    recycle_SymTable(methodTable);
+    recycle_SymTable(subroutineTable);
 
     remove_spaceNcomments(&e->sc);
 
-    if (!compile_class(e, classTable, methodTable))
+    if (!compile_class(e, classTable, subroutineTable))
     {
         free(jackFile);
         free(vmFile);
@@ -132,7 +132,7 @@ char* get_full_file_path(const char *dir, const char *fileName)
 }
 
 bool process_dir(const char *jackFileDir, Engine *e, 
-        SymTable *classTable, SymTable *methodTable)
+        SymTable *classTable, SymTable *subroutineTable)
 {
     DIR *dir = opendir(jackFileDir);
     if (dir == NULL)
@@ -153,7 +153,7 @@ bool process_dir(const char *jackFileDir, Engine *e,
         if (check_if_jack_file(file->d_name) == 1)
         {
             char* filePath = get_full_file_path(jackFileDir, file->d_name);
-            if (!process_file(filePath, e, classTable, methodTable))
+            if (!process_file(filePath, e, classTable, subroutineTable))
             {
                 closedir(dir);
                 free(filePath);
