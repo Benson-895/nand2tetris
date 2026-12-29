@@ -13,13 +13,21 @@ function Main.main 4
 	lt
 	not
 	if-goto WHILE-END@L0
+	push local 0
 	push local 2
+	add
 	push constant  Enter a number: 
 	call Keyboard.readInt 1
-	pop  local 0
+	pop  temp 0
+	pop  pointer 1
+	pop  temp 0
+	pop  that 0
 	push local 3
 	push local 0
 	push local 2
+	add
+	pop  pointer 1
+	push that 0
 	add
 	pop  local 3
 	push local 2

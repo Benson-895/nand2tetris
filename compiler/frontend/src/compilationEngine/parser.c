@@ -140,7 +140,11 @@ static bool compile_term(Engine *e, SymTable *classT, SymTable *subroutineT, cha
         {
             engine_advance(e);
             if (!compile_expression(e, classT, subroutineT, className)) return false;
+            fprintf(e->out, "\tadd\n"
+                    "\tpop  pointer 1\n"
+                    "\tpush that 0\n");
             if (!engine_expect_symbol(e, ']')) return false;
+            
         }
     }
     // empty term
@@ -328,23 +332,39 @@ static bool compile_let(Engine *e, SymTable *classT, SymTable *subroutineT, char
     engine_advance(e);
 
 
-    // TODO: handle arrays
-    if (engine_check_symbol(e, '['))
+    bool isArray = engine_check_symbol(e, '[');
+    if (isArray)
     {
+        fprintf(e->out, "\tpush ");
+        if (!lookup_and_print_var(subroutineT, classT,
+                toktmp.start, toktmp.size, e->out))
+            return false;
+
         engine_advance(e);
 
         if (!compile_expression(e, classT, subroutineT, className)) return false;
+        fprintf(e->out, "\tadd\n");
 
         if (!engine_expect_symbol(e, ']')) return false;
     }
 
     if (!engine_expect_symbol(e, '=')) return false;
     if (!compile_expression(e, classT, subroutineT, className)) return false;
+    
     if (!engine_expect_symbol(e, ';')) return false;
-
-    fprintf(e->out, "\tpop  ");
-    lookup_and_print_var(subroutineT, classT,
-                toktmp.start, toktmp.size, e->out);
+    if (isArray)
+    {
+        fprintf(e->out, "\tpop  temp 0\n"
+                        "\tpop  pointer 1\n"
+                        "\tpush temp 0\n"
+                        "\tpop  that 0\n");
+    }
+    else
+    {
+        fprintf(e->out, "\tpop  ");
+        lookup_and_print_var(subroutineT, classT,
+                    toktmp.start, toktmp.size, e->out);
+    }
     return  true;
 }
 
