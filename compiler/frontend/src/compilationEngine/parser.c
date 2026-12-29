@@ -104,7 +104,10 @@ static bool compile_term(Engine *e, SymTable *classT, SymTable *subroutineT, cha
         engine_check_type(e, STRING_CONST) ||
         is_keyword_const(e) )
     {
-        engine_push_token(e, "push constant");
+        if (engine_check_type(e, INT_CONST))
+            engine_push_token(e, "push");
+        else
+            print_token(&e->currentToken, e->out);
         engine_advance(e);
     }
     else if (engine_check_type(e, SYMBOL) && (*e->currentToken.start == '('))
@@ -405,7 +408,7 @@ static bool compile_if(Engine *e, SymTable *classT, SymTable *subroutineT, Label
     // else '{ statements '}'
     if (engine_check_keyword(e, "else"))
     {
-        engine_push_token(e, "push");
+//        engine_push_token(e, "push");
         engine_advance(e);
        // '{' statements '}'
         if (!engine_expect_symbol(e, '{')) return false;

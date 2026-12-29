@@ -29,7 +29,7 @@ function Ball.new 0
 function Ball.dispose 0
 	push argument 0
 	pop  pointer 0
-	push constant this
+pointer 0
 	call Memory.deAlloc 1
 	pop  temp 0
 	push constant 0
@@ -38,7 +38,7 @@ function Ball.dispose 0
 function Ball.show 0
 	push argument 0
 	pop  pointer 0
-	push constant true
+constant 1
 	call Screen.setColor 1
 	pop  temp 0
 	push pointer 0
@@ -50,7 +50,7 @@ function Ball.show 0
 function Ball.hide 0
 	push argument 0
 	pop  pointer 0
-	push constant false
+constant 0
 	call Screen.setColor 1
 	pop  temp 0
 	push pointer 0
@@ -129,7 +129,6 @@ function Ball.setDestination 3
 	pop  this 9
 	goto IF-END@L0
 (IF-COND2@L0)
-	push else
 	push this 0
 	push argument 1
 	lt
@@ -141,19 +140,19 @@ function Ball.setDestination 3
 (IF-END@L0)
 	push constant 2
 	push local 1
-*
+	call Math.multiply 2
 	push local 0
 	sub
 	pop  this 4
 	push constant 2
 	push local 1
-*
+	call Math.multiply 2
 	pop  this 5
 	push constant 2
 	push local 1
 	push local 0
 	sub
-*
+	call Math.multiply 2
 	pop  this 6
 	push constant 0
 	return
@@ -175,7 +174,6 @@ function Ball.move 0
 	pop  this 4
 	goto IF-END@L1
 (IF-COND2@L1)
-	push else
 	push this 4
 	push this 6
 	add
@@ -192,7 +190,6 @@ function Ball.move 0
 	pop  this 0
 	goto IF-END@L3
 (IF-COND2@L3)
-	push else
 	push this 1
 	push constant 4
 	add
@@ -200,7 +197,6 @@ function Ball.move 0
 (IF-END@L3)
 	goto IF-END@L2
 (IF-COND2@L2)
-	push else
 	push this 7
 	not
 	if-goto IF-COND2@L4
@@ -210,7 +206,6 @@ function Ball.move 0
 	pop  this 0
 	goto IF-END@L4
 (IF-COND2@L4)
-	push else
 	push this 1
 	push constant 4
 	sub
@@ -230,7 +225,6 @@ function Ball.move 0
 	pop  this 1
 	goto IF-END@L6
 (IF-COND2@L6)
-	push else
 	push this 0
 	push constant 4
 	add
@@ -238,7 +232,6 @@ function Ball.move 0
 (IF-END@L6)
 	goto IF-END@L5
 (IF-COND2@L5)
-	push else
 	push this 7
 	not
 	if-goto IF-COND2@L7
@@ -248,7 +241,6 @@ function Ball.move 0
 	pop  this 1
 	goto IF-END@L7
 (IF-COND2@L7)
-	push else
 	push this 0
 	push constant 4
 	sub
@@ -318,11 +310,11 @@ function Ball.bounce 5
 	pop  pointer 0
 	push this 2
 	push constant 10
-/
+	call Math.divide 2
 	pop  local 2
 	push this 3
 	push constant 10
-/
+	call Math.divide 2
 	pop  local 3
 	push argument 1
 	push constant 0
@@ -333,7 +325,6 @@ function Ball.bounce 5
 	pop  local 4
 	goto IF-END@L12
 (IF-COND2@L12)
-	push else
 	push this 2
 	push constant 0
 	lt
@@ -357,7 +348,6 @@ function Ball.bounce 5
 	pop  local 4
 	goto IF-END@L13
 (IF-COND2@L13)
-	push else
 	push constant 5
 	pop  local 4
 (IF-END@L13)
@@ -372,19 +362,18 @@ function Ball.bounce 5
 	push local 3
 	push constant 50
 	neg
-*
+	call Math.multiply 2
 	push local 2
-/
+	call Math.divide 2
 	pop  local 1
 	push this 1
 	push local 1
 	push local 4
-*
+	call Math.multiply 2
 	add
 	pop  local 1
 	goto IF-END@L14
 (IF-COND2@L14)
-	push else
 	push this 14
 	push constant 2
 	eq
@@ -394,19 +383,18 @@ function Ball.bounce 5
 	pop  local 0
 	push local 3
 	push constant 50
-*
+	call Math.multiply 2
 	push local 2
-/
+	call Math.divide 2
 	pop  local 1
 	push this 1
 	push local 1
 	push local 4
-*
+	call Math.multiply 2
 	add
 	pop  local 1
 	goto IF-END@L15
 (IF-COND2@L15)
-	push else
 	push this 14
 	push constant 3
 	eq
@@ -417,31 +405,30 @@ function Ball.bounce 5
 	push local 2
 	push constant 25
 	neg
-*
+	call Math.multiply 2
 	push local 3
-/
+	call Math.divide 2
 	pop  local 0
 	push this 0
 	push local 0
 	push local 4
-*
+	call Math.multiply 2
 	add
 	pop  local 0
 	goto IF-END@L16
 (IF-COND2@L16)
-	push else
 	push constant 0
 	pop  local 1
 	push local 2
 	push constant 25
-*
+	call Math.multiply 2
 	push local 3
-/
+	call Math.divide 2
 	pop  local 0
 	push this 0
 	push local 0
 	push local 4
-*
+	call Math.multiply 2
 	add
 	pop  local 0
 (IF-END@L16)

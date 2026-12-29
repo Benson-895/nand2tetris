@@ -243,8 +243,15 @@ void print_token(Token *tk, FILE *outFile)
     switch (tk->type)
     {
         case KEYWORD:
-            fprintf(outFile, "%.*s\n", tk->size, tk->start);
+            if (strncmp(tk->start, "this", tk->size) == 0)
+                fprintf(outFile, "pointer 0\n");
+            else if (strncmp(tk->start, "true", tk->size) == 0)
+                fprintf(outFile, "constant 1\n");
+            else if (strncmp(tk->start, "false", tk->size) == 0 ||
+                    strncmp(tk->start, "null", tk->size) == 0)
+                fprintf(outFile, "constant 0\n");
             break;
+            
          case SYMBOL:
             if (tk->start[0] == '+')
                 fprintf(outFile, "\tadd\n");
@@ -262,18 +269,31 @@ void print_token(Token *tk, FILE *outFile)
                 fprintf(outFile, "\tor\n");
             else if (tk->start[0] == '&')
                 fprintf(outFile, "\tand\n");
+            else if (tk->start[0] == '/')
+                fprintf(outFile, "\tcall Math.divide 2\n");
+            else if (tk->start[0] == '*')
+                fprintf(outFile, "\tcall Math.multiply 2\n");
             else
                 fprintf(outFile, "%.*s\n", tk->size, tk->start);
             break;
+
         case IDENTIFIER:
             fprintf(outFile, "%.*s\n", tk->size, tk->start);
             break;
+
         case INT_CONST:
-            fprintf(outFile, "%.*s\n", tk->size, tk->start);
+            fprintf(outFile, "constant %.*s\n", tk->size, tk->start);
             break;
+
         case STRING_CONST:
-            fprintf(outFile, " %.*s\n", tk->size, tk->start);
+            fprintf(outFile, "\tpush constant %d\n" "\tcall String.new 1\n", tk->size);
+            for (int i=0; i < tk->size; i++)
+            {
+                fprintf(outFile, "\tpush constant %d\n" "\tcall String.appendChar 2\n",
+                        (unsigned char)*(tk->start + i));
+            }
             break;
+
             // just to be safe
             //  default case
         case ERROR:
