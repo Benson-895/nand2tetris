@@ -94,7 +94,7 @@ function Main.main 3
 	push local 2
 	push constant 0
 	add
-constant 0
+	push constant 0
 	pop  temp 0
 	pop  pointer 1
 	push temp 0
@@ -400,10 +400,10 @@ constant 0
 	pop  temp 0
 	call Output.println 0
 	pop  temp 0
-constant 0
+	push constant 0
 	pop  local 2
 	push local 2
-constant 0
+	push constant 0
 	eq
 	not
 	if-goto IF-COND2@L0

@@ -17,7 +17,7 @@ function Square.new 0
 function Square.dispose 0
 	push argument 0
 	pop  pointer 0
-pointer 0
+	push pointer 0
 	call Memory.deAlloc 1
 	pop  temp 0
 	push constant 0
@@ -26,7 +26,8 @@ pointer 0
 function Square.draw 0
 	push argument 0
 	pop  pointer 0
-constant 1
+	push constant 1
+	neg
 	call Screen.setColor 1
 	pop  temp 0
 	push this 0
@@ -45,7 +46,7 @@ constant 1
 function Square.erase 0
 	push argument 0
 	pop  pointer 0
-constant 0
+	push constant 0
 	call Screen.setColor 1
 	pop  temp 0
 	push this 0
@@ -125,7 +126,7 @@ function Square.moveUp 0
 	gt
 	not
 	if-goto IF-COND2@L2
-constant 0
+	push constant 0
 	call Screen.setColor 1
 	pop  temp 0
 	push this 0
@@ -146,7 +147,8 @@ constant 0
 	push constant 2
 	sub
 	pop  this 1
-constant 1
+	push constant 1
+	neg
 	call Screen.setColor 1
 	pop  temp 0
 	push this 0
@@ -175,7 +177,7 @@ function Square.moveDown 0
 	lt
 	not
 	if-goto IF-COND2@L3
-constant 0
+	push constant 0
 	call Screen.setColor 1
 	pop  temp 0
 	push this 0
@@ -192,7 +194,8 @@ constant 0
 	push constant 2
 	add
 	pop  this 1
-constant 1
+	push constant 1
+	neg
 	call Screen.setColor 1
 	pop  temp 0
 	push this 0
@@ -223,7 +226,7 @@ function Square.moveLeft 0
 	gt
 	not
 	if-goto IF-COND2@L4
-constant 0
+	push constant 0
 	call Screen.setColor 1
 	pop  temp 0
 	push this 0
@@ -244,7 +247,8 @@ constant 0
 	push constant 2
 	sub
 	pop  this 0
-constant 1
+	push constant 1
+	neg
 	call Screen.setColor 1
 	pop  temp 0
 	push this 0
@@ -273,7 +277,7 @@ function Square.moveRight 0
 	lt
 	not
 	if-goto IF-COND2@L5
-constant 0
+	push constant 0
 	call Screen.setColor 1
 	pop  temp 0
 	push this 0
@@ -290,7 +294,8 @@ constant 0
 	push constant 2
 	add
 	pop  this 0
-constant 1
+	push constant 1
+	neg
 	call Screen.setColor 1
 	pop  temp 0
 	push this 0

@@ -15,7 +15,8 @@ function Main.main 1
 	return
 
 function Main.convert 3
-constant 1
+	push constant 1
+	neg
 	pop  local 2
 (WHILE-COND@L0)
 	push local 2
@@ -59,7 +60,7 @@ constant 1
 (IF-END@L1)
 	goto IF-END@L0
 (IF-COND2@L0)
-constant 0
+	push constant 0
 	pop  local 2
 (IF-END@L0)
 	goto WHILE-COND@L0

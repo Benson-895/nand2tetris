@@ -29,7 +29,7 @@ function Ball.new 0
 function Ball.dispose 0
 	push argument 0
 	pop  pointer 0
-pointer 0
+	push pointer 0
 	call Memory.deAlloc 1
 	pop  temp 0
 	push constant 0
@@ -38,7 +38,8 @@ pointer 0
 function Ball.show 0
 	push argument 0
 	pop  pointer 0
-constant 1
+	push constant 1
+	neg
 	call Screen.setColor 1
 	pop  temp 0
 	push pointer 0
@@ -50,7 +51,7 @@ constant 1
 function Ball.hide 0
 	push argument 0
 	pop  pointer 0
-constant 0
+	push constant 0
 	call Screen.setColor 1
 	pop  temp 0
 	push pointer 0

@@ -21,7 +21,7 @@ function Bat.new 0
 function Bat.dispose 0
 	push argument 0
 	pop  pointer 0
-pointer 0
+	push pointer 0
 	call Memory.deAlloc 1
 	pop  temp 0
 	push constant 0
@@ -30,7 +30,8 @@ pointer 0
 function Bat.show 0
 	push argument 0
 	pop  pointer 0
-constant 1
+	push constant 1
+	neg
 	call Screen.setColor 1
 	pop  temp 0
 	push pointer 0
@@ -42,7 +43,7 @@ constant 1
 function Bat.hide 0
 	push argument 0
 	pop  pointer 0
-constant 0
+	push constant 0
 	call Screen.setColor 1
 	pop  temp 0
 	push pointer 0
@@ -125,7 +126,7 @@ function Bat.move 0
 	goto IF-END@L1
 (IF-COND2@L1)
 (IF-END@L1)
-constant 0
+	push constant 0
 	call Screen.setColor 1
 	pop  temp 0
 	push this 0
@@ -144,7 +145,8 @@ constant 0
 	add
 	call Screen.drawRectangle 4
 	pop  temp 0
-constant 1
+	push constant 1
+	neg
 	call Screen.setColor 1
 	pop  temp 0
 	push this 0
@@ -177,7 +179,7 @@ constant 1
 	goto IF-END@L2
 (IF-COND2@L2)
 (IF-END@L2)
-constant 0
+	push constant 0
 	call Screen.setColor 1
 	pop  temp 0
 	push this 0
@@ -192,7 +194,8 @@ constant 0
 	add
 	call Screen.drawRectangle 4
 	pop  temp 0
-constant 1
+	push constant 1
+	neg
 	call Screen.setColor 1
 	pop  temp 0
 	push this 0

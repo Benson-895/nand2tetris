@@ -246,7 +246,7 @@ void print_token(Token *tk, FILE *outFile)
             if (strncmp(tk->start, "this", tk->size) == 0)
                 fprintf(outFile, "pointer 0\n");
             else if (strncmp(tk->start, "true", tk->size) == 0)
-                fprintf(outFile, "constant 1\n");
+                fprintf(outFile, "constant 1\n" "\tneg\n");
             else if (strncmp(tk->start, "false", tk->size) == 0 ||
                     strncmp(tk->start, "null", tk->size) == 0)
                 fprintf(outFile, "constant 0\n");
