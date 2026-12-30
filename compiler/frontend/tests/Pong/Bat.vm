@@ -111,7 +111,7 @@ function Bat.move 0
 	push constant 1
 	eq
 	not
-	if-goto IF-COND2@L0
+	if-goto IF-COND2-L0
 	push this 0
 	push constant 4
 	sub
@@ -120,12 +120,12 @@ function Bat.move 0
 	push constant 0
 	lt
 	not
-	if-goto IF-COND2@L1
+	if-goto IF-COND2-L1
 	push constant 0
 	pop  this 0
-	goto IF-END@L1
-(IF-COND2@L1)
-(IF-END@L1)
+	goto IF-END-L1
+label IF-COND2-L1
+label IF-END-L1
 	push constant 0
 	call Screen.setColor 1
 	pop  temp 0
@@ -159,8 +159,8 @@ function Bat.move 0
 	add
 	call Screen.drawRectangle 4
 	pop  temp 0
-	goto IF-END@L0
-(IF-COND2@L0)
+	goto IF-END-L0
+label IF-COND2-L0
 	push this 0
 	push constant 4
 	add
@@ -171,14 +171,14 @@ function Bat.move 0
 	push constant 511
 	gt
 	not
-	if-goto IF-COND2@L2
+	if-goto IF-COND2-L2
 	push constant 511
 	push this 2
 	sub
 	pop  this 0
-	goto IF-END@L2
-(IF-COND2@L2)
-(IF-END@L2)
+	goto IF-END-L2
+label IF-COND2-L2
+label IF-END-L2
 	push constant 0
 	call Screen.setColor 1
 	pop  temp 0
@@ -212,7 +212,7 @@ function Bat.move 0
 	add
 	call Screen.drawRectangle 4
 	pop  temp 0
-(IF-END@L0)
+label IF-END-L0
 	push constant 0
 	return
 

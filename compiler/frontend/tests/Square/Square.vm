@@ -77,7 +77,7 @@ function Square.incSize 0
 	lt
 	and
 	not
-	if-goto IF-COND2@L0
+	if-goto IF-COND2-L0
 	push pointer 0
 	call Square.erase 0
 	pop  temp 0
@@ -88,9 +88,9 @@ function Square.incSize 0
 	push pointer 0
 	call Square.draw 0
 	pop  temp 0
-	goto IF-END@L0
-(IF-COND2@L0)
-(IF-END@L0)
+	goto IF-END-L0
+label IF-COND2-L0
+label IF-END-L0
 	push constant 0
 	return
 
@@ -101,7 +101,7 @@ function Square.decSize 0
 	push constant 2
 	gt
 	not
-	if-goto IF-COND2@L1
+	if-goto IF-COND2-L1
 	push pointer 0
 	call Square.erase 0
 	pop  temp 0
@@ -112,9 +112,9 @@ function Square.decSize 0
 	push pointer 0
 	call Square.draw 0
 	pop  temp 0
-	goto IF-END@L1
-(IF-COND2@L1)
-(IF-END@L1)
+	goto IF-END-L1
+label IF-COND2-L1
+label IF-END-L1
 	push constant 0
 	return
 
@@ -125,7 +125,7 @@ function Square.moveUp 0
 	push constant 1
 	gt
 	not
-	if-goto IF-COND2@L2
+	if-goto IF-COND2-L2
 	push constant 0
 	call Screen.setColor 1
 	pop  temp 0
@@ -161,9 +161,9 @@ function Square.moveUp 0
 	add
 	call Screen.drawRectangle 4
 	pop  temp 0
-	goto IF-END@L2
-(IF-COND2@L2)
-(IF-END@L2)
+	goto IF-END-L2
+label IF-COND2-L2
+label IF-END-L2
 	push constant 0
 	return
 
@@ -176,7 +176,7 @@ function Square.moveDown 0
 	push constant 254
 	lt
 	not
-	if-goto IF-COND2@L3
+	if-goto IF-COND2-L3
 	push constant 0
 	call Screen.setColor 1
 	pop  temp 0
@@ -212,9 +212,9 @@ function Square.moveDown 0
 	add
 	call Screen.drawRectangle 4
 	pop  temp 0
-	goto IF-END@L3
-(IF-COND2@L3)
-(IF-END@L3)
+	goto IF-END-L3
+label IF-COND2-L3
+label IF-END-L3
 	push constant 0
 	return
 
@@ -225,7 +225,7 @@ function Square.moveLeft 0
 	push constant 1
 	gt
 	not
-	if-goto IF-COND2@L4
+	if-goto IF-COND2-L4
 	push constant 0
 	call Screen.setColor 1
 	pop  temp 0
@@ -261,9 +261,9 @@ function Square.moveLeft 0
 	add
 	call Screen.drawRectangle 4
 	pop  temp 0
-	goto IF-END@L4
-(IF-COND2@L4)
-(IF-END@L4)
+	goto IF-END-L4
+label IF-COND2-L4
+label IF-END-L4
 	push constant 0
 	return
 
@@ -276,7 +276,7 @@ function Square.moveRight 0
 	push constant 510
 	lt
 	not
-	if-goto IF-COND2@L5
+	if-goto IF-COND2-L5
 	push constant 0
 	call Screen.setColor 1
 	pop  temp 0
@@ -312,9 +312,9 @@ function Square.moveRight 0
 	add
 	call Screen.drawRectangle 4
 	pop  temp 0
-	goto IF-END@L5
-(IF-COND2@L5)
-(IF-END@L5)
+	goto IF-END-L5
+label IF-COND2-L5
+label IF-END-L5
 	push constant 0
 	return
 

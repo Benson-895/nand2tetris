@@ -253,6 +253,7 @@ static bool compile_subroutine_call(Engine *e, SymTable *classT, SymTable *subro
     Token toktmp2   = {0};
     int x           = -1;
     bool isMethod   = engine_check_symbol(e, '.');
+    bool isClassT     = false;
     if (isMethod)
     {
         if ((x=lookup_SymTable(subroutineT, toktmp1.start, toktmp1.size)) != -1)
@@ -263,6 +264,7 @@ static bool compile_subroutine_call(Engine *e, SymTable *classT, SymTable *subro
         }
         else if ((x = lookup_SymTable(classT, toktmp1.start, toktmp1.size)) != -1)
         {
+            isClassT = true;
             fprintf(e->out, "\tpush %s %d\n", varKinds[classT->variables[x].kind],
                     classT->variables[x].num);
             nArgs++;
@@ -292,9 +294,12 @@ static bool compile_subroutine_call(Engine *e, SymTable *classT, SymTable *subro
     {
         // the first token is a variable name and it exists in the symbol tables.
         if (x > -1)
+        {
+            SymTable *tmp = (isClassT) ? classT : subroutineT;
             fprintf(e->out, "\tcall %.*s.%.*s", 
-                    subroutineT->variables[x].typeSize, subroutineT->variables[x].type, 
+                    tmp->variables[x].typeSize, tmp->variables[x].type, 
                     toktmp2.size, toktmp2.start);
+        }
         // the first token is a class name and it does not exist in the symbol tables.
         else
             fprintf(e->out, "\tcall %.*s.%.*s", 
@@ -395,14 +400,14 @@ static bool compile_if(Engine *e, SymTable *classT, SymTable *subroutineT, Label
     if (!compile_expression(e, classT, subroutineT, className)) return false;
     if (!engine_expect_symbol(e, ')')) return false;
    
-    fprintf(e->out, "\tnot\n" "\tif-goto IF-COND2@L%d\n", ifltmp);
+    fprintf(e->out, "\tnot\n" "\tif-goto IF-COND2-L%d\n", ifltmp);
     
     // '{' statements '}'
     if (!engine_expect_symbol(e, '{')) return false;
     if (!compile_statements(e, classT, subroutineT, lc, className)) return false;
     if (!engine_expect_symbol(e, '}')) return false;
 
-    fprintf(e->out, "\tgoto IF-END@L%d\n" "(IF-COND2@L%d)\n", ifltmp, ifltmp);
+    fprintf(e->out, "\tgoto IF-END-L%d\n" "label IF-COND2-L%d\n", ifltmp, ifltmp);
 
 
     // else '{ statements '}'
@@ -416,7 +421,7 @@ static bool compile_if(Engine *e, SymTable *classT, SymTable *subroutineT, Label
         if (!engine_expect_symbol(e, '}')) return false;
     }
 
-    fprintf(e->out, "(IF-END@L%d)\n", ifltmp);
+    fprintf(e->out, "label IF-END-L%d\n", ifltmp);
 
     return true;
 }
@@ -439,18 +444,18 @@ static bool compile_while(Engine *e, SymTable *classT, SymTable *subroutineT, La
     engine_advance(e);
 
     unsigned whileLtmp = lc->whileL++;
-    fprintf(e->out, "(WHILE-COND@L%d)\n", whileLtmp);
+    fprintf(e->out, "label WHILE-COND-L%d\n", whileLtmp);
     // '(' expression ')'
     if (!engine_expect_symbol(e, '(')) return false;
     if (!compile_expression(e, classT, subroutineT, className)) return false;
     if (!engine_expect_symbol(e, ')')) return false;
-    fprintf(e->out, "\tnot\n" "\tif-goto WHILE-END@L%d\n", whileLtmp);
+    fprintf(e->out, "\tnot\n" "\tif-goto WHILE-END-L%d\n", whileLtmp);
 
     // '{' statements '}'
     if (!engine_expect_symbol(e, '{')) return false;
     if (!compile_statements(e, classT, subroutineT, lc, className)) return false;
     if (!engine_expect_symbol(e, '}')) return false;
-    fprintf(e->out, "\tgoto WHILE-COND@L%d\n" "(WHILE-END@L%d)\n", whileLtmp, whileLtmp);
+    fprintf(e->out, "\tgoto WHILE-COND-L%d\n" "label WHILE-END-L%d\n", whileLtmp, whileLtmp);
 
     return true;
 }

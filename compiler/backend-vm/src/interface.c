@@ -57,8 +57,8 @@ int process_file(char *vmfile, FILE *outFile,
             print_args(args, *argCount);
 
             free(fileBuffer);
-            ht_destroy(VMinstTable);
-            fclose(outFile);
+            //ht_destroy(VMinstTable);
+            //fclose(outFile);
             return 0;
         }
     }
@@ -180,11 +180,8 @@ int main(int argc, char **argv)
                     &labelCounter, funclbl, &funcRetCounter, "file$var",
                     &vmFiles))
         {
-                free(funclbl);
-                ht_destroy(VMTable);
-                fclose(asmfile);
-
-                return 1;
+            goto cleanup;
+             
         }
     }
     else    // a directory
@@ -196,22 +193,18 @@ int main(int argc, char **argv)
                     &labelCounter, funclbl, &funcRetCounter,
                     &vmFiles))
          {
-                free(funclbl);
-                free(vmfileDIR.str);
-                ht_destroy(VMTable);
-                fclose(asmfile);
-
-                return 1;
-        }
+            goto cleanup;
+         }
     }
 
 
     terminate_program(asmfile);
 
+cleanup:
     free(funclbl);
     free(vmfileDIR.str);
     ht_destroy(VMTable);
     fclose(asmfile);
-
     return 0;
+
 }

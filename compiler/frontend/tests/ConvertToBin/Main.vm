@@ -18,10 +18,10 @@ function Main.convert 3
 	push constant 1
 	neg
 	pop  local 2
-(WHILE-COND@L0)
+label WHILE-COND-L0
 	push local 2
 	not
-	if-goto WHILE-END@L0
+	if-goto WHILE-END-L0
 	push local 1
 	push constant 1
 	add
@@ -34,7 +34,7 @@ function Main.convert 3
 	gt
 	not
 	not
-	if-goto IF-COND2@L0
+	if-goto IF-COND2-L0
 	push argument 0
 	push local 0
 	and
@@ -42,29 +42,29 @@ function Main.convert 3
 	eq
 	not
 	not
-	if-goto IF-COND2@L1
+	if-goto IF-COND2-L1
 	push constant 8000
 	push local 1
 	add
 	push constant 1
 	call Memory.poke 2
 	pop  temp 0
-	goto IF-END@L1
-(IF-COND2@L1)
+	goto IF-END-L1
+label IF-COND2-L1
 	push constant 8000
 	push local 1
 	add
 	push constant 0
 	call Memory.poke 2
 	pop  temp 0
-(IF-END@L1)
-	goto IF-END@L0
-(IF-COND2@L0)
+label IF-END-L1
+	goto IF-END-L0
+label IF-COND2-L0
 	push constant 0
 	pop  local 2
-(IF-END@L0)
-	goto WHILE-COND@L0
-(WHILE-END@L0)
+label IF-END-L0
+	goto WHILE-COND-L0
+label WHILE-END-L0
 	push constant 0
 	return
 
@@ -73,25 +73,25 @@ function Main.nextMask 0
 	push constant 0
 	eq
 	not
-	if-goto IF-COND2@L2
+	if-goto IF-COND2-L2
 	push constant 1
 	return
 
-	goto IF-END@L2
-(IF-COND2@L2)
+	goto IF-END-L2
+label IF-COND2-L2
 	push argument 0
 	push constant 2
 	call Math.multiply 2
 	return
 
-(IF-END@L2)
+label IF-END-L2
 function Main.fillMemory 0
-(WHILE-COND@L1)
+label WHILE-COND-L1
 	push argument 1
 	push constant 0
 	gt
 	not
-	if-goto WHILE-END@L1
+	if-goto WHILE-END-L1
 	push argument 0
 	push argument 2
 	call Memory.poke 2
@@ -104,8 +104,8 @@ function Main.fillMemory 0
 	push constant 1
 	add
 	pop  argument 0
-	goto WHILE-COND@L1
-(WHILE-END@L1)
+	goto WHILE-COND-L1
+label WHILE-END-L1
 	push constant 0
 	return
 

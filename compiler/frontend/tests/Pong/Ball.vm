@@ -113,7 +113,7 @@ function Ball.setDestination 3
 	pop  this 7
 	push this 7
 	not
-	if-goto IF-COND2@L0
+	if-goto IF-COND2-L0
 	push local 0
 	pop  local 2
 	push local 1
@@ -128,8 +128,8 @@ function Ball.setDestination 3
 	push argument 1
 	lt
 	pop  this 9
-	goto IF-END@L0
-(IF-COND2@L0)
+	goto IF-END-L0
+label IF-COND2-L0
 	push this 0
 	push argument 1
 	lt
@@ -138,7 +138,7 @@ function Ball.setDestination 3
 	push argument 2
 	lt
 	pop  this 9
-(IF-END@L0)
+label IF-END-L0
 	push constant 2
 	push local 1
 	call Math.multiply 2
@@ -168,138 +168,138 @@ function Ball.move 0
 	push constant 0
 	lt
 	not
-	if-goto IF-COND2@L1
+	if-goto IF-COND2-L1
 	push this 4
 	push this 5
 	add
 	pop  this 4
-	goto IF-END@L1
-(IF-COND2@L1)
+	goto IF-END-L1
+label IF-COND2-L1
 	push this 4
 	push this 6
 	add
 	pop  this 4
 	push this 9
 	not
-	if-goto IF-COND2@L2
+	if-goto IF-COND2-L2
 	push this 7
 	not
-	if-goto IF-COND2@L3
+	if-goto IF-COND2-L3
 	push this 0
 	push constant 4
 	add
 	pop  this 0
-	goto IF-END@L3
-(IF-COND2@L3)
+	goto IF-END-L3
+label IF-COND2-L3
 	push this 1
 	push constant 4
 	add
 	pop  this 1
-(IF-END@L3)
-	goto IF-END@L2
-(IF-COND2@L2)
+label IF-END-L3
+	goto IF-END-L2
+label IF-COND2-L2
 	push this 7
 	not
-	if-goto IF-COND2@L4
+	if-goto IF-COND2-L4
 	push this 0
 	push constant 4
 	sub
 	pop  this 0
-	goto IF-END@L4
-(IF-COND2@L4)
+	goto IF-END-L4
+label IF-COND2-L4
 	push this 1
 	push constant 4
 	sub
 	pop  this 1
-(IF-END@L4)
-(IF-END@L2)
-(IF-END@L1)
+label IF-END-L4
+label IF-END-L2
+label IF-END-L1
 	push this 8
 	not
-	if-goto IF-COND2@L5
+	if-goto IF-COND2-L5
 	push this 7
 	not
-	if-goto IF-COND2@L6
+	if-goto IF-COND2-L6
 	push this 1
 	push constant 4
 	add
 	pop  this 1
-	goto IF-END@L6
-(IF-COND2@L6)
+	goto IF-END-L6
+label IF-COND2-L6
 	push this 0
 	push constant 4
 	add
 	pop  this 0
-(IF-END@L6)
-	goto IF-END@L5
-(IF-COND2@L5)
+label IF-END-L6
+	goto IF-END-L5
+label IF-COND2-L5
 	push this 7
 	not
-	if-goto IF-COND2@L7
+	if-goto IF-COND2-L7
 	push this 1
 	push constant 4
 	sub
 	pop  this 1
-	goto IF-END@L7
-(IF-COND2@L7)
+	goto IF-END-L7
+label IF-COND2-L7
 	push this 0
 	push constant 4
 	sub
 	pop  this 0
-(IF-END@L7)
-(IF-END@L5)
+label IF-END-L7
+label IF-END-L5
 	push this 0
 	push this 10
 	gt
 	not
 	not
-	if-goto IF-COND2@L8
+	if-goto IF-COND2-L8
 	push constant 1
 	pop  this 14
 	push this 10
 	pop  this 0
-	goto IF-END@L8
-(IF-COND2@L8)
-(IF-END@L8)
+	goto IF-END-L8
+label IF-COND2-L8
+label IF-END-L8
 	push this 0
 	push this 11
 	lt
 	not
 	not
-	if-goto IF-COND2@L9
+	if-goto IF-COND2-L9
 	push constant 2
 	pop  this 14
 	push this 11
 	pop  this 0
-	goto IF-END@L9
-(IF-COND2@L9)
-(IF-END@L9)
+	goto IF-END-L9
+label IF-COND2-L9
+label IF-END-L9
 	push this 1
 	push this 12
 	gt
 	not
 	not
-	if-goto IF-COND2@L10
+	if-goto IF-COND2-L10
 	push constant 3
 	pop  this 14
 	push this 12
 	pop  this 1
-	goto IF-END@L10
-(IF-COND2@L10)
-(IF-END@L10)
+	goto IF-END-L10
+label IF-COND2-L10
+label IF-END-L10
 	push this 1
 	push this 13
 	lt
 	not
 	not
-	if-goto IF-COND2@L11
+	if-goto IF-COND2-L11
 	push constant 4
 	pop  this 14
 	push this 13
 	pop  this 1
-	goto IF-END@L11
-(IF-COND2@L11)
-(IF-END@L11)
+	goto IF-END-L11
+label IF-COND2-L11
+label IF-END-L11
 	push pointer 0
 	call Ball.show 0
 	pop  temp 0
@@ -321,11 +321,11 @@ function Ball.bounce 5
 	push constant 0
 	eq
 	not
-	if-goto IF-COND2@L12
+	if-goto IF-COND2-L12
 	push constant 10
 	pop  local 4
-	goto IF-END@L12
-(IF-COND2@L12)
+	goto IF-END-L12
+label IF-COND2-L12
 	push this 2
 	push constant 0
 	lt
@@ -344,20 +344,20 @@ function Ball.bounce 5
 	and
 	or
 	not
-	if-goto IF-COND2@L13
+	if-goto IF-COND2-L13
 	push constant 20
 	pop  local 4
-	goto IF-END@L13
-(IF-COND2@L13)
+	goto IF-END-L13
+label IF-COND2-L13
 	push constant 5
 	pop  local 4
-(IF-END@L13)
-(IF-END@L12)
+label IF-END-L13
+label IF-END-L12
 	push this 14
 	push constant 1
 	eq
 	not
-	if-goto IF-COND2@L14
+	if-goto IF-COND2-L14
 	push constant 506
 	pop  local 0
 	push local 3
@@ -373,13 +373,13 @@ function Ball.bounce 5
 	call Math.multiply 2
 	add
 	pop  local 1
-	goto IF-END@L14
-(IF-COND2@L14)
+	goto IF-END-L14
+label IF-COND2-L14
 	push this 14
 	push constant 2
 	eq
 	not
-	if-goto IF-COND2@L15
+	if-goto IF-COND2-L15
 	push constant 0
 	pop  local 0
 	push local 3
@@ -394,13 +394,13 @@ function Ball.bounce 5
 	call Math.multiply 2
 	add
 	pop  local 1
-	goto IF-END@L15
-(IF-COND2@L15)
+	goto IF-END-L15
+label IF-COND2-L15
 	push this 14
 	push constant 3
 	eq
 	not
-	if-goto IF-COND2@L16
+	if-goto IF-COND2-L16
 	push constant 250
 	pop  local 1
 	push local 2
@@ -416,8 +416,8 @@ function Ball.bounce 5
 	call Math.multiply 2
 	add
 	pop  local 0
-	goto IF-END@L16
-(IF-COND2@L16)
+	goto IF-END-L16
+label IF-COND2-L16
 	push constant 0
 	pop  local 1
 	push local 2
@@ -432,9 +432,9 @@ function Ball.bounce 5
 	call Math.multiply 2
 	add
 	pop  local 0
-(IF-END@L16)
-(IF-END@L15)
-(IF-END@L14)
+label IF-END-L16
+label IF-END-L15
+label IF-END-L14
 	push pointer 0
 	push local 0
 	push local 1
