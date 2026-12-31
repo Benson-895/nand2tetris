@@ -97,7 +97,7 @@ function SquareGame.run 2
 	call Keyboard.keyPressed 0
 	pop  local 0
 	push pointer 0
-	call .moveSquare 0
+	call SquareGame.moveSquare 0
 	pop  temp 0
 	goto WHILE-TRUE-L1
 	label WHILE-FALSE-L1
@@ -184,7 +184,7 @@ function SquareGame.run 2
 	call Keyboard.keyPressed 0
 	pop  local 0
 	push pointer 0
-	call .moveSquare 0
+	call SquareGame.moveSquare 0
 	pop  temp 0
 	goto WHILE-TRUE-L2
 	label WHILE-FALSE-L2

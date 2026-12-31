@@ -302,7 +302,7 @@ static bool compile_subroutine_call(Engine *e, SymTable *classT, SymTable *subro
                     nVars + nArgs);
     }
     else
-        write_Call(e->out, className, 0,
+        write_Call(e->out, className, strlen(className),
                 toktmp1.start, toktmp1.size, 
                 nVars + nArgs);
 
