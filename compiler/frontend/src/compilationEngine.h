@@ -115,7 +115,27 @@ void delete_SymTable(SymTable *sym);
 void printT(SymTable *sym);     // print system table
 bool append(SymTable *sym, Variable *var, unsigned *i);
 int lookup_SymTable(SymTable *sym, char* varName, int nameSize);
-int lookup_and_print_var(SymTable *methodT, SymTable *classT, char* varName, int nameSize, FILE *outfile);
+int lookup_and_print_var(SymTable *methodT, SymTable *classT,
+        char* varName, int nameSize, 
+        FILE *outfile);
+
+
+// =====================
+//      Write
+// =====================
+void write_Push(FILE *outFile, char* segment, int i);
+void write_Pop(FILE *outFile, char* segment, int i);
+void write_Arithmetic(FILE *outFile, char symbol);
+void write_Label(FILE *outFile, char* label, int i);
+void write_Goto(FILE *outFile, char* label, int i);
+void write_If(FILE *outFile, char* label, int i);
+void write_Call(FILE *outFile, char* name, int nameSize, 
+        char* name2, int nameSize2, 
+        int nArgs);
+void write_Function(FILE *outFile, char* className, char* funcName, int nVars);
+void write_Return(FILE *outFile);
+void write_Constant(FILE *outFile, Token *tk);
+
 
 
 #endif
