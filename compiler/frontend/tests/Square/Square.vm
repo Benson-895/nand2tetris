@@ -1,3 +1,4 @@
+
 function Square.new 0
 	push constant 3
 	call Memory.alloc 1
@@ -9,7 +10,7 @@ function Square.new 0
 	push argument 2
 	pop  this 2
 	push pointer 0
-	call Square.draw 0
+	call .draw 0
 	pop  temp 0
 	push pointer 0
 	return
@@ -77,20 +78,20 @@ function Square.incSize 0
 	lt
 	and
 	not
-	if-goto IF-COND2-L0
+	if-goto IF-FALSE-L0
 	push pointer 0
-	call Square.erase 0
+	call .erase 0
 	pop  temp 0
 	push this 2
 	push constant 2
 	add
 	pop  this 2
 	push pointer 0
-	call Square.draw 0
+	call .draw 0
 	pop  temp 0
 	goto IF-END-L0
-label IF-COND2-L0
-label IF-END-L0
+	label IF-FALSE-L0
+	label IF-END-L0
 	push constant 0
 	return
 
@@ -101,20 +102,20 @@ function Square.decSize 0
 	push constant 2
 	gt
 	not
-	if-goto IF-COND2-L1
+	if-goto IF-FALSE-L1
 	push pointer 0
-	call Square.erase 0
+	call .erase 0
 	pop  temp 0
 	push this 2
 	push constant 2
 	sub
 	pop  this 2
 	push pointer 0
-	call Square.draw 0
+	call .draw 0
 	pop  temp 0
 	goto IF-END-L1
-label IF-COND2-L1
-label IF-END-L1
+	label IF-FALSE-L1
+	label IF-END-L1
 	push constant 0
 	return
 
@@ -125,7 +126,7 @@ function Square.moveUp 0
 	push constant 1
 	gt
 	not
-	if-goto IF-COND2-L2
+	if-goto IF-FALSE-L2
 	push constant 0
 	call Screen.setColor 1
 	pop  temp 0
@@ -162,8 +163,8 @@ function Square.moveUp 0
 	call Screen.drawRectangle 4
 	pop  temp 0
 	goto IF-END-L2
-label IF-COND2-L2
-label IF-END-L2
+	label IF-FALSE-L2
+	label IF-END-L2
 	push constant 0
 	return
 
@@ -176,7 +177,7 @@ function Square.moveDown 0
 	push constant 254
 	lt
 	not
-	if-goto IF-COND2-L3
+	if-goto IF-FALSE-L3
 	push constant 0
 	call Screen.setColor 1
 	pop  temp 0
@@ -213,8 +214,8 @@ function Square.moveDown 0
 	call Screen.drawRectangle 4
 	pop  temp 0
 	goto IF-END-L3
-label IF-COND2-L3
-label IF-END-L3
+	label IF-FALSE-L3
+	label IF-END-L3
 	push constant 0
 	return
 
@@ -225,7 +226,7 @@ function Square.moveLeft 0
 	push constant 1
 	gt
 	not
-	if-goto IF-COND2-L4
+	if-goto IF-FALSE-L4
 	push constant 0
 	call Screen.setColor 1
 	pop  temp 0
@@ -262,8 +263,8 @@ function Square.moveLeft 0
 	call Screen.drawRectangle 4
 	pop  temp 0
 	goto IF-END-L4
-label IF-COND2-L4
-label IF-END-L4
+	label IF-FALSE-L4
+	label IF-END-L4
 	push constant 0
 	return
 
@@ -276,7 +277,7 @@ function Square.moveRight 0
 	push constant 510
 	lt
 	not
-	if-goto IF-COND2-L5
+	if-goto IF-FALSE-L5
 	push constant 0
 	call Screen.setColor 1
 	pop  temp 0
@@ -313,8 +314,7 @@ function Square.moveRight 0
 	call Screen.drawRectangle 4
 	pop  temp 0
 	goto IF-END-L5
-label IF-COND2-L5
-label IF-END-L5
+	label IF-FALSE-L5
+	label IF-END-L5
 	push constant 0
 	return
-

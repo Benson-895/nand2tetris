@@ -1,5 +1,7 @@
 #include <stdio.h>
+#include <string.h>
 
+#include "../compilationEngine.h"
 #include "../tokenizer.h"
 
 void write_Push(FILE *outFile, char* segment, int i)
@@ -35,7 +37,7 @@ void write_Arithmetic(FILE *outFile, char symbol)
     else if (symbol == '*')
         fprintf(outFile, "\tcall Math.multiply 2\n");
     else
-        fprintf(ouFile, "[ERROR]: unknown operator: '%c'\n", symbol);
+        fprintf(outFile, "[ERROR]: unknown operator: '%c'\n", symbol);
 }
 
 void write_Label(FILE *outFile, char* label, int i)
@@ -45,12 +47,12 @@ void write_Label(FILE *outFile, char* label, int i)
 
 void write_Goto(FILE *outFile, char* label, int i)
 {
-    fprintf(outFile, "\tgoto %s%d\n", label, int i);
+    fprintf(outFile, "\tgoto %s%d\n", label, i);
 }
 
 void write_If(FILE *outFile, char* label, int i)
 {
-    fprintf(outFile, "\tif-goto %s%d\n", label, int i);
+    fprintf(outFile, "\tif-goto %s%d\n", label, i);
 }
 
 void write_Call(FILE *outFile, char* name, int nameSize, 
@@ -58,7 +60,7 @@ void write_Call(FILE *outFile, char* name, int nameSize,
         int nArgs)
 {
     if (name2)
-            fprintf(e->out, "\tcall %.*s.%.*s", 
+            fprintf(outFile, "\tcall %.*s.%.*s %d\n", 
                     nameSize, name, nameSize2, name2, nArgs);
     else
         fprintf(outFile, "\tcall %s %d\n", name, nArgs);
@@ -90,13 +92,13 @@ void write_Constant(FILE *outFile, Token *tk)
                     strncmp(tk->start, "null", tk->size) == 0)
                 write_Push(outFile, "constant", 0);
             break;
-                
+
         case INT_CONST:
-            fprintf(outFile, "constant %.*s\n", tk->size, tk->start);
+            fprintf(outFile, "\tpush constant %.*s\n", tk->size, tk->start);
             break;
 
         case STRING_CONST:
-            write_Push(outFile, "constant", tk->size)
+            write_Push(outFile, "constant", tk->size);
             write_Call(outFile, "String.new", 0, NULL, 0, 1);
             for (int i=0; i < tk->size; i++)
             {
@@ -107,11 +109,9 @@ void write_Constant(FILE *outFile, Token *tk)
 
             // just to be safe
             //  default case
-        case ERROR:
+        default:
             fprintf(outFile, "[ERROR] : %.*s </error>\n", tk->size, tk->start);
     }
+    
 }
-
-
-
 

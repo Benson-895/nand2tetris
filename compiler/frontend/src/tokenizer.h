@@ -43,7 +43,5 @@ void remove_spaceNcomments(Scanner *sc);
 // =========  token  =========
 // consumes the next token through the scanner
 Token next_token(Scanner *sc, char *cstr);
-// outputs the current consumed token to the output .xml file
-void print_token(Token *tk, FILE *outFile);
 
 #endif  // TOKENS_H

@@ -80,7 +80,8 @@ static bool compile_term(Engine *e, SymTable *classT, SymTable *subroutineT, cha
 static bool compile_expression(Engine *e, SymTable *classT, SymTable *subroutineT, char* className);
 static bool compile_expression_list(Engine *e, SymTable *classT, SymTable *subroutineT, int *n,
         char* className);
-static bool compile_subroutine_call(Engine *e, SymTable *classT, SymTable *subroutineT, char* className);
+static bool compile_subroutine_call(Engine *e, SymTable *classT, SymTable *subroutineT,
+        char* className);
 
 
 
@@ -105,7 +106,7 @@ static bool compile_term(Engine *e, SymTable *classT, SymTable *subroutineT, cha
         is_keyword_const(e) )
     {
         write_Constant(e->out, &e->currentToken);
-       engine_advance(e);
+        engine_advance(e);
     }
     else if (engine_check_type(e, SYMBOL) && (*e->currentToken.start == '('))
     {
@@ -181,7 +182,7 @@ static bool compile_expression(Engine *e, SymTable *classT, SymTable *subroutine
         Token toktmp = e->currentToken;
         engine_advance(e);
         if (!compile_term(e, classT, subroutineT, className)) return false;
-        witeArithmetic(e->out, toktmp.start[0]);
+        write_Arithmetic(e->out, toktmp.start[0]);
     }
 
     return true;
@@ -288,18 +289,21 @@ static bool compile_subroutine_call(Engine *e, SymTable *classT, SymTable *subro
     {
         // the first token is a variable name and it exists in the symbol tables.
         if (x > -1)
-            write_Call(e->out, subroutineT->variables[x].typeSize, subroutineT->variables[x].type, 
-                    toktmp2.size, toktmp2.start,
+        {
+            SymTable *tmpT = (isClassT) ? classT : subroutineT;
+            write_Call(e->out, tmpT->variables[x].type, tmpT->variables[x].typeSize, 
+                    toktmp2.start, toktmp2.size,
                     nVars + nArgs);
+        }
         // the first token is a class name and it does not exist in the symbol tables.
         else
-            write_Call(e->out, toktmp1.size, toktmp1.start, 
-                    toktmp2.size, toktmp2.start,
+            write_Call(e->out, toktmp1.start, toktmp1.size,
+                    toktmp2.start, toktmp2.size, 
                     nVars + nArgs);
     }
     else
-        write_Call(e->out, className, (int)strlen(className),
-                toktmp1.size, toktmp1.start,
+        write_Call(e->out, className, 0,
+                toktmp1.start, toktmp1.size, 
                 nVars + nArgs);
 
     return true;
@@ -510,7 +514,7 @@ static bool compile_return(Engine *e, SymTable *classT, SymTable *subroutineT, c
         write_Push(e->out, "constant", 0);
 
     if (!engine_expect_symbol(e, ';')) return false;
-    write_Return(e->out)
+    write_Return(e->out);
     return true;
 }
 
@@ -544,6 +548,14 @@ static bool compile_statements(Engine *e, SymTable *classT, SymTable *subroutine
 //      PROGRAM STRUCTURE
 // ============================
 // 'var' type varName (',' varName)* ';'
+static bool is_validType(Engine *e)
+{
+    return  engine_check_keyword(e, "int")     ||
+            engine_check_keyword(e, "char")    ||
+            engine_check_keyword(e, "boolean") ||
+            engine_check_type(e, IDENTIFIER);
+}
+
 static bool compile_var_dec(Engine *e, SymTable *subroutineT,
         Variable *var, SegmentCounter *i, unsigned *varCount)
 {
@@ -552,10 +564,7 @@ static bool compile_var_dec(Engine *e, SymTable *subroutineT,
     // the var keyword
     engine_advance(e);
 
-    if (engine_check_keyword(e, "int")         ||
-            engine_check_keyword(e, "char")    ||
-            engine_check_keyword(e, "boolean") ||
-            engine_check_type(e, IDENTIFIER))
+    if (is_validType(e))
     {
         get_varType(e, var);
         engine_advance(e);
@@ -650,15 +659,11 @@ static bool compile_parameter_list(Engine *e, SymTable *subroutineT,
 {
 
     // varType
-    // TODO: type checking needs its own function.
     while (!engine_check_symbol(e, ')'))
     {
 
         var->kind = ARGUMENT;
-        if (engine_check_keyword(e, "int")          ||
-                engine_check_keyword(e, "char")     ||
-                engine_check_keyword(e, "boolean")  ||
-                engine_check_type(e, IDENTIFIER))
+        if (is_validType(e))
         {
             get_varType(e, var);
             engine_advance(e);
@@ -732,12 +737,7 @@ static bool compile_subroutine(Engine *e, SymTable *classT, SymTable *subroutine
     bool isMethod = (e->currentToken.start[0] == 'm') ? true : false;
     engine_advance(e);
 
-    // TODO: Make a function for checking the type
-    if (engine_check_type(e, IDENTIFIER)        ||
-            engine_check_keyword(e, "int")      ||
-            engine_check_keyword(e, "char")     ||
-            engine_check_keyword(e, "boolean")  ||
-            engine_check_keyword(e, "void"))
+    if (is_validType(e) || engine_check_keyword(e, "void"))
         engine_advance(e);
     else
     {
@@ -781,11 +781,7 @@ static bool compile_class_var_dec(Engine *e, SymTable *classT,
     engine_advance(e);
 
     // varType
-    // TODO: type checking needs its own function.
-    if (engine_check_keyword(e, "int")          ||
-            engine_check_keyword(e, "char")     ||
-            engine_check_keyword(e, "boolean")  ||
-            engine_check_type(e, IDENTIFIER))
+    if (is_validType(e))
     {
         get_varType(e, var);
         engine_advance(e);

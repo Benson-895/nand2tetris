@@ -11,17 +11,6 @@ void engine_advance(Engine *e)
     e->currentToken = next_token(&e->sc, e->intCheck);
 }
 
-void engine_print(Engine *e, const char* cstr)
-{
-    fprintf(e->out, "\t%s\n", cstr);
-}
-
-
-void engine_push_token(Engine *e, const char* cstr)
-{
-    fprintf(e->out, "\t%s ", cstr);
-    print_token(&e->currentToken, e->out);
-}
 
 static Token engine_peek_next_token(Engine *e)
 {

@@ -1,5 +1,5 @@
 all:
-	clang -Wall -Wextra -std=c11 -fsanitize=address,undefined -g -o cmp src/Main.c src/tokenizer.c src/analyzer.c src/compilationEngine/engine.c src/compilationEngine/parser.c src/compilationEngine/symtable.c
+	clang -Wall -Wextra -std=c11 -fsanitize=address,undefined -g -o cmp src/Main.c src/tokenizer.c src/analyzer.c src/compilationEngine/engine.c src/compilationEngine/parser.c src/compilationEngine/symtable.c src/compilationEngine/write.c
 
 .PHONY: tests
 

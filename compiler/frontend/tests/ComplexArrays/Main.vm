@@ -1,3 +1,4 @@
+
 function Main.main 3
 	push constant 10
 	call Array.new 1
@@ -406,7 +407,7 @@ function Main.main 3
 	push constant 0
 	eq
 	not
-	if-goto IF-COND2-L0
+	if-goto IF-FALSE-L0
 	push local 0
 	push constant 10
 	call Main.fill 2
@@ -464,8 +465,8 @@ function Main.main 3
 	push temp 0
 	pop  that 0
 	goto IF-END-L0
-label IF-COND2-L0
-label IF-END-L0
+	label IF-FALSE-L0
+	label IF-END-L0
 	push constant 44
 	call String.new 1
 	push constant 84
@@ -680,12 +681,12 @@ function Main.double 0
 	return
 
 function Main.fill 0
-label WHILE-COND-L0
+	label WHILE-TRUE-L0
 	push argument 1
 	push constant 0
 	gt
 	not
-	if-goto WHILE-END-L0
+	if-goto WHILE-FALSE-L0
 	push argument 1
 	push constant 1
 	sub
@@ -699,8 +700,7 @@ label WHILE-COND-L0
 	pop  pointer 1
 	push temp 0
 	pop  that 0
-	goto WHILE-COND-L0
-label WHILE-END-L0
+	goto WHILE-TRUE-L0
+	label WHILE-FALSE-L0
 	push constant 0
 	return
-

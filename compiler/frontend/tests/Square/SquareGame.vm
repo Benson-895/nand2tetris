@@ -1,3 +1,4 @@
+
 function SquareGame.new 0
 	push constant 2
 	call Memory.alloc 1
@@ -31,46 +32,46 @@ function SquareGame.moveSquare 0
 	push constant 1
 	eq
 	not
-	if-goto IF-COND2-L0
+	if-goto IF-FALSE-L0
 	push this 0
 	call Square.moveUp 1
 	pop  temp 0
 	goto IF-END-L0
-label IF-COND2-L0
-label IF-END-L0
+	label IF-FALSE-L0
+	label IF-END-L0
 	push this 1
 	push constant 2
 	eq
 	not
-	if-goto IF-COND2-L1
+	if-goto IF-FALSE-L1
 	push this 0
 	call Square.moveDown 1
 	pop  temp 0
 	goto IF-END-L1
-label IF-COND2-L1
-label IF-END-L1
+	label IF-FALSE-L1
+	label IF-END-L1
 	push this 1
 	push constant 3
 	eq
 	not
-	if-goto IF-COND2-L2
+	if-goto IF-FALSE-L2
 	push this 0
 	call Square.moveLeft 1
 	pop  temp 0
 	goto IF-END-L2
-label IF-COND2-L2
-label IF-END-L2
+	label IF-FALSE-L2
+	label IF-END-L2
 	push this 1
 	push constant 4
 	eq
 	not
-	if-goto IF-COND2-L3
+	if-goto IF-FALSE-L3
 	push this 0
 	call Square.moveRight 1
 	pop  temp 0
 	goto IF-END-L3
-label IF-COND2-L3
-label IF-END-L3
+	label IF-FALSE-L3
+	label IF-END-L3
 	push constant 5
 	call Sys.wait 1
 	pop  temp 0
@@ -82,113 +83,112 @@ function SquareGame.run 2
 	pop  pointer 0
 	push constant 0
 	pop  local 1
-label WHILE-COND-L0
+	label WHILE-TRUE-L0
 	push local 1
 	not
 	not
-	if-goto WHILE-END-L0
-label WHILE-COND-L1
+	if-goto WHILE-FALSE-L0
+	label WHILE-TRUE-L1
 	push local 0
 	push constant 0
 	eq
 	not
-	if-goto WHILE-END-L1
+	if-goto WHILE-FALSE-L1
 	call Keyboard.keyPressed 0
 	pop  local 0
 	push pointer 0
-	call SquareGame.moveSquare 0
+	call .moveSquare 0
 	pop  temp 0
-	goto WHILE-COND-L1
-label WHILE-END-L1
+	goto WHILE-TRUE-L1
+	label WHILE-FALSE-L1
 	push local 0
 	push constant 81
 	eq
 	not
-	if-goto IF-COND2-L4
+	if-goto IF-FALSE-L4
 	push constant 1
 	neg
 	pop  local 1
 	goto IF-END-L4
-label IF-COND2-L4
-label IF-END-L4
+	label IF-FALSE-L4
+	label IF-END-L4
 	push local 0
 	push constant 90
 	eq
 	not
-	if-goto IF-COND2-L5
+	if-goto IF-FALSE-L5
 	push this 0
 	call Square.decSize 1
 	pop  temp 0
 	goto IF-END-L5
-label IF-COND2-L5
-label IF-END-L5
+	label IF-FALSE-L5
+	label IF-END-L5
 	push local 0
 	push constant 88
 	eq
 	not
-	if-goto IF-COND2-L6
+	if-goto IF-FALSE-L6
 	push this 0
 	call Square.incSize 1
 	pop  temp 0
 	goto IF-END-L6
-label IF-COND2-L6
-label IF-END-L6
+	label IF-FALSE-L6
+	label IF-END-L6
 	push local 0
 	push constant 131
 	eq
 	not
-	if-goto IF-COND2-L7
+	if-goto IF-FALSE-L7
 	push constant 1
 	pop  this 1
 	goto IF-END-L7
-label IF-COND2-L7
-label IF-END-L7
+	label IF-FALSE-L7
+	label IF-END-L7
 	push local 0
 	push constant 133
 	eq
 	not
-	if-goto IF-COND2-L8
+	if-goto IF-FALSE-L8
 	push constant 2
 	pop  this 1
 	goto IF-END-L8
-label IF-COND2-L8
-label IF-END-L8
+	label IF-FALSE-L8
+	label IF-END-L8
 	push local 0
 	push constant 130
 	eq
 	not
-	if-goto IF-COND2-L9
+	if-goto IF-FALSE-L9
 	push constant 3
 	pop  this 1
 	goto IF-END-L9
-label IF-COND2-L9
-label IF-END-L9
+	label IF-FALSE-L9
+	label IF-END-L9
 	push local 0
 	push constant 132
 	eq
 	not
-	if-goto IF-COND2-L10
+	if-goto IF-FALSE-L10
 	push constant 4
 	pop  this 1
 	goto IF-END-L10
-label IF-COND2-L10
-label IF-END-L10
-label WHILE-COND-L2
+	label IF-FALSE-L10
+	label IF-END-L10
+	label WHILE-TRUE-L2
 	push local 0
 	push constant 0
 	eq
 	not
 	not
-	if-goto WHILE-END-L2
+	if-goto WHILE-FALSE-L2
 	call Keyboard.keyPressed 0
 	pop  local 0
 	push pointer 0
-	call SquareGame.moveSquare 0
+	call .moveSquare 0
 	pop  temp 0
-	goto WHILE-COND-L2
-label WHILE-END-L2
-	goto WHILE-COND-L0
-label WHILE-END-L0
+	goto WHILE-TRUE-L2
+	label WHILE-FALSE-L2
+	goto WHILE-TRUE-L0
+	label WHILE-FALSE-L0
 	push constant 0
 	return
-

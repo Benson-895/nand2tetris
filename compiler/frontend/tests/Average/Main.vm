@@ -1,3 +1,4 @@
+
 function Main.main 4
 	push constant 18
 	call String.new 1
@@ -44,12 +45,12 @@ function Main.main 4
 	pop  local 0
 	push constant 0
 	pop  local 2
-label WHILE-COND-L0
+	label WHILE-TRUE-L0
 	push local 2
 	push local 1
 	lt
 	not
-	if-goto WHILE-END-L0
+	if-goto WHILE-FALSE-L0
 	push local 0
 	push local 2
 	add
@@ -104,8 +105,8 @@ label WHILE-COND-L0
 	push constant 1
 	add
 	pop  local 2
-	goto WHILE-COND-L0
-label WHILE-END-L0
+	goto WHILE-TRUE-L0
+	label WHILE-FALSE-L0
 	push constant 15
 	call String.new 1
 	push constant 84
@@ -147,4 +148,3 @@ label WHILE-END-L0
 	pop  temp 0
 	push constant 0
 	return
-
