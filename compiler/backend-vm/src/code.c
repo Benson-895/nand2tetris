@@ -9,84 +9,83 @@ static const char *SegmentPointer[] = {"SP", "LCL", "ARG", "THIS", "THAT", "16",
 
 char* select_SegmentPointer(SegmentType sgmt)
 {
-    // I don't want to disregard SegmentPointer's constness
-    // But I am OK with a temp value.
     const char* temp = SegmentPointer[sgmt];
     return temp;
 }
 
 void init_stackPointer(FILE *fp)
 {
-    fprintf(fp, "@256\n");
-    fprintf(fp, "D=A\n");
-    fprintf(fp, "@ SP\n");
-    fprintf(fp, "M=D\n");
+    fprintf(fp, "@256\n"
+                "D=A\n"
+                "@ SP\n"
+                "M=D\n");
 }
 
 void terminate_program(FILE *fp)
 {
-    fprintf(fp, "(P_END)\n");
-    fprintf(fp, "@P_END\n");
-    fprintf(fp, "0;JMP\n");
+    fprintf(fp, "(P_END)\n"
+                "@P_END\n"
+                "0;JMP\n");
 }
 
 
 void push_constant(FILE *fp, int num)
 {
-    fprintf(fp, "@%d\n", num);
-    fprintf(fp, "D=A\n");
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "M=M+1\n");
-    fprintf(fp, "A=M-1\n");
-    fprintf(fp, "M=D\n");
+    fprintf(fp, "@%d\n"
+                "D=A\n"
+                "@SP\n"
+                "M=M+1\n"
+                "A=M-1\n"
+                "M=D\n", num);
 }
 
 void pop_constant(FILE *fp)
 {
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "M=M-1\n");
-    fprintf(fp, "A=M\n");
-    fprintf(fp, "D=M\n");
+    fprintf(fp, "@SP\n"
+                "M=M-1\n"
+                "A=M\n"
+                "D=M\n");
 }
 
 void add(FILE *fp)
 {
     pop_constant(fp);
 
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "A=M-1\n");
-    fprintf(fp, "M=D+M\n");
+    fprintf(fp, "@SP\n"
+                "A=M-1\n"
+                "M=D+M\n");
 }
 
 void sub(FILE *fp)
 {
     pop_constant(fp);
 
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "A=M-1\n");
-    fprintf(fp, "M=M-D\n");
+    fprintf(fp, "@SP\n"
+                "A=M-1\n"
+                "M=M-D\n");
 }
 
 void eq(FILE *fp, int *lbl)
 {
     pop_constant(fp);
 
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "A=M-1\n");
-    fprintf(fp, "D=M-D\n");
-    fprintf(fp, "@eq%d_CONTINUE\n", *lbl);
-    fprintf(fp, "D; JEQ\n");
+    fprintf(fp, "@SP\n"
+                "A=M-1\n"
+                "D=M-D\n"
+                "@eq%d_CONTINUE\n"
+                "D; JEQ\n",
+                *lbl);
     
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "   A=M-1\n");
-    fprintf(fp, "   M=0\n");
-    fprintf(fp, "@eq%d_END\n", *lbl);
-    fprintf(fp, "0; JMP\n");
+    fprintf(fp, "@SP\n"
+                "   A=M-1\n"
+                "   M=0\n"
+                "@eq%d_END\n"
+                "0; JMP\n", *lbl);
 
-    fprintf(fp, "(eq%d_CONTINUE)\n", *lbl);
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "   A=M-1\n");
-    fprintf(fp, "   M=-1\n");
+    fprintf(fp, "(eq%d_CONTINUE)\n"
+                "@SP\n"
+                "   A=M-1\n"
+                "   M=-1\n", *lbl);
 
     fprintf(fp, "(eq%d_END)\n", *lbl);
 
@@ -98,22 +97,22 @@ void gt(FILE *fp, int *lbl)
 {
     pop_constant(fp);
 
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "A=M-1\n");
-    fprintf(fp, "D=M-D\n");
-    fprintf(fp, "@gt%d_CONTINUE\n", *lbl);
-    fprintf(fp, "D; JGT\n");
+    fprintf(fp, "@SP\n"
+                "A=M-1\n"
+                "D=M-D\n"
+                "@gt%d_CONTINUE\n"
+                "D; JGT\n", *lbl);
     
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "   A=M-1\n");
-    fprintf(fp, "   M=0\n");
-    fprintf(fp, "@gt%d_END\n", *lbl);
-    fprintf(fp, "0; JMP\n");
+    fprintf(fp, "@SP\n"
+                "   A=M-1\n"
+                "   M=0\n"
+                "@gt%d_END\n"
+                "0; JMP\n", *lbl);
 
-    fprintf(fp, "(gt%d_CONTINUE)\n", *lbl);
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "   A=M-1\n");
-    fprintf(fp, "   M=-1\n");
+    fprintf(fp, "(gt%d_CONTINUE)\n"
+                "@SP\n"
+                "   A=M-1\n"
+                "   M=-1\n", *lbl);
 
     fprintf(fp, "(gt%d_END)\n", *lbl);
 
@@ -124,22 +123,22 @@ void lt(FILE *fp, int *lbl)
 {
     pop_constant(fp);
 
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "A=M-1\n");
-    fprintf(fp, "D=M-D\n");
-    fprintf(fp, "@lt%d_CONTINUE\n", *lbl);
-    fprintf(fp, "D; JLT\n");
+    fprintf(fp, "@SP\n"
+                "A=M-1\n"
+                "D=M-D\n"
+                "@lt%d_CONTINUE\n"
+                "D; JLT\n", *lbl);
     
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "   A=M-1\n");
-    fprintf(fp, "   M=0\n");
-    fprintf(fp, "@lt%d_END\n", *lbl);
-    fprintf(fp, "0; JMP\n");
+    fprintf(fp, "@SP\n"
+                "   A=M-1\n"
+                "   M=0\n"
+                "@lt%d_END\n"
+                "0; JMP\n", *lbl);
 
-    fprintf(fp, "(lt%d_CONTINUE)\n", *lbl);
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "   A=M-1\n");
-    fprintf(fp, "   M=-1\n");
+    fprintf(fp, "(lt%d_CONTINUE)\n"
+                "@SP\n"
+                "   A=M-1\n"
+                "   M=-1\n", *lbl);
 
     fprintf(fp, "(lt%d_END)\n", *lbl);
 
@@ -148,34 +147,34 @@ void lt(FILE *fp, int *lbl)
 
 void neg(FILE *fp)
 {
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "A=M-1\n");
-    fprintf(fp, "M=-M\n");
+    fprintf(fp, "@SP\n"
+                "A=M-1\n"
+                "M=-M\n");
 }
 
 void And(FILE *fp)
 {
     pop_constant(fp);
 
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "A=M-1\n");
-    fprintf(fp, "M=D&M\n");
+    fprintf(fp, "@SP\n"
+                "A=M-1\n"
+                "M=D&M\n");
 }
 
 void Or(FILE *fp)
 {
     pop_constant(fp);
 
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "A=M-1\n");
-    fprintf(fp, "M=D|M\n");
+    fprintf(fp, "@SP\n"
+                "A=M-1\n"
+                "M=D|M\n");
 }
 
 void Not(FILE *fp)
 {
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "A=M-1\n");
-    fprintf(fp, "M=!M\n");
+    fprintf(fp, "@SP\n"
+                "A=M-1\n"
+                "M=!M\n");
 }
 
 
@@ -183,8 +182,9 @@ void Not(FILE *fp)
 // ###########     MEMORY ACCESS     #########
 void push_segment(FILE *fp, SegmentType sgmt, int i, char *file)
 {
-    fprintf(fp, "@%d\n", i);
-    fprintf(fp, "D=A\n");
+    fprintf(fp, "@%d\n"
+                "D=A\n", i);
+
     char *segment = select_SegmentPointer(sgmt);
     if ( strcmp(segment, "16")==0) // static
     {
@@ -200,12 +200,11 @@ void push_segment(FILE *fp, SegmentType sgmt, int i, char *file)
             fprintf(fp, "A=D+M\n");
     }
     
-    fprintf(fp, "D=M\n");
-
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "M=M+1\n");
-    fprintf(fp, "A=M-1\n");
-    fprintf(fp, "M=D\n");
+    fprintf(fp, "D=M\n"
+                "@SP\n"
+                "M=M+1\n"
+                "A=M-1\n"
+                "M=D\n");
 }
 
 void pop_segment(FILE *fp, SegmentType sgmt, int i, char *file)
@@ -214,16 +213,16 @@ void pop_segment(FILE *fp, SegmentType sgmt, int i, char *file)
     if ( strcmp(segment, "16")==0) // static
     {
         pop_constant(fp);
-        fprintf(fp, "@%s.%d\n", file, i);
-        fprintf(fp, "M=D\n");
+        fprintf(fp, "@%s.%d\n"
+                    "M=D\n", file, i);
 
         return;
     }
     else
     {
-        fprintf(fp, "@%d\n", i);
-        fprintf(fp, "D=A\n");
-        fprintf(fp, "@%s\n", segment);
+        fprintf(fp, "@%d\n"
+                    "D=A\n"
+                    "@%s\n", i, segment);
 
         if (strcmp(segment, "R5") == 0) // temp
             fprintf(fp, "D=D+A\n");
@@ -231,14 +230,14 @@ void pop_segment(FILE *fp, SegmentType sgmt, int i, char *file)
             fprintf(fp, "D=D+M\n");
     }   
 
-    fprintf(fp, "@R13\n");
-    fprintf(fp, "M=D\n");
+    fprintf(fp, "@R13\n"
+                "M=D\n");
 
     pop_constant(fp);
 
-    fprintf(fp, "@R13\n");
-    fprintf(fp, "A=M\n");
-    fprintf(fp, "M=D\n");
+    fprintf(fp, "@R13\n"
+                "A=M\n"
+                "M=D\n");
 }
 
 void push_pointer(FILE *fp, int i)
@@ -248,12 +247,11 @@ void push_pointer(FILE *fp, int i)
     if (i == 1)
         fprintf(fp, "@THAT\n");
 
-    fprintf(fp, "D=M\n");
-
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "M=M+1\n");
-    fprintf(fp, "A=M-1\n");
-    fprintf(fp, "M=D\n");
+    fprintf(fp, "D=M\n"
+                "@SP\n"
+                "M=M+1\n"
+                "A=M-1\n"
+                "M=D\n");
 }
 
 void pop_pointer(FILE *fp, int i)
@@ -277,16 +275,16 @@ void put_label(FILE *fp, const char* cstr)
 
 void put_goto(FILE *fp, const char* cstr)
 {
-    fprintf(fp, "@%s\n", cstr);
-    fprintf(fp, "0; JMP\n");
+    fprintf(fp, "@%s\n"
+                "0; JMP\n", cstr);
 }
 
 void put_if_goto(FILE *fp, const char *cstr)
 {
    pop_constant(fp);
 
-   fprintf(fp, "@%s\n", cstr);
-   fprintf(fp, "D; JNE\n");
+   fprintf(fp, "@%s\n"
+               "D; JNE\n", cstr);
 }
 
 
@@ -294,64 +292,64 @@ void put_if_goto(FILE *fp, const char *cstr)
 // #################################################################################
 void put_call(FILE *fp, const char *cstr, int nArgs, const char *flbl, int *count) {
     // 1. Push the return address label
-    fprintf(fp, "@%s$ret.%d\n", flbl, *count);
-    fprintf(fp, "D=A\n");
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "M=M+1\n");
-    fprintf(fp, "A=M-1\n");
-    fprintf(fp, "M=D\n");
+    fprintf(fp, "@%s$ret.%d\n"
+                "D=A\n"
+                "@SP\n"
+                "M=M+1\n"
+                "A=M-1\n"
+                "M=D\n", flbl, *count);
 
     // 2. Push LCL pointer
-    fprintf(fp, "@LCL\n");
-    fprintf(fp, "D=M\n");
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "M=M+1\n");
-    fprintf(fp, "A=M-1\n");
-    fprintf(fp, "M=D\n");
+    fprintf(fp, "@LCL\n"
+                "D=M\n"
+                "@SP\n"
+                "M=M+1\n"
+                "A=M-1\n"
+                "M=D\n");
 
     // 3. Push ARG pointer
-    fprintf(fp, "@ARG\n");
-    fprintf(fp, "D=M\n");
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "M=M+1\n");
-    fprintf(fp, "A=M-1\n");
-    fprintf(fp, "M=D\n");
+    fprintf(fp, "@ARG\n"
+                "D=M\n"
+                "@SP\n"
+                "M=M+1\n"
+                "A=M-1\n"
+                "M=D\n");
 
     // 4. Push THIS pointer
-    fprintf(fp, "@THIS\n");
-    fprintf(fp, "D=M\n");
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "M=M+1\n");
-    fprintf(fp, "A=M-1\n");
-    fprintf(fp, "M=D\n");
+    fprintf(fp, "@THIS\n"
+                "D=M\n"
+                "@SP\n"
+                "M=M+1\n"
+                "A=M-1\n"
+                "M=D\n");
 
     // 5. Push THAT pointer
-    fprintf(fp, "@THAT\n");
-    fprintf(fp, "D=M\n");
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "M=M+1\n");
-    fprintf(fp, "A=M-1\n");
-    fprintf(fp, "M=D\n");
+    fprintf(fp, "@THAT\n"
+                "D=M\n"
+                "@SP\n"
+                "M=M+1\n"
+                "A=M-1\n"
+                "M=D\n");
 
     // 6. Reposition ARG: ARG = SP - 5 - nArgs
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "D=M\n");
-    fprintf(fp, "@5\n");
-    fprintf(fp, "D=D-A\n");
-    fprintf(fp, "@%d\n", nArgs);
-    fprintf(fp, "D=D-A\n");
-    fprintf(fp, "@ARG\n");
-    fprintf(fp, "M=D\n");
+    fprintf(fp, "@SP\n"
+                "D=M\n"
+                "@5\n"
+                "D=D-A\n"
+                "@%d\n"
+                "D=D-A\n"
+                "@ARG\n"
+                "M=D\n", nArgs);
 
     // 7. Reposition LCL: LCL = SP
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "D=M\n");
-    fprintf(fp, "@LCL\n");
-    fprintf(fp, "M=D\n");
+    fprintf(fp, "@SP\n"
+                "D=M\n"
+                "@LCL\n"
+                "M=D\n");
 
     // 8. Goto callee function
-    fprintf(fp, "@%s\n", cstr);
-    fprintf(fp, "0; JMP\n");
+    fprintf(fp, "@%s\n"
+                "0; JMP\n", cstr);
 
     // 9. Declare the return label
     fprintf(fp, "(%s$ret.%d)\n", flbl, *count);
@@ -372,78 +370,77 @@ void put_function(FILE *fp, const char *cstr, int nVars)
 void put_return(FILE *fp)
 {   
     // R14 = endframe = LCL
-    fprintf(fp, "@LCL\n");
-    fprintf(fp, "D=M\n");
-    fprintf(fp, "@R14\n");
-    fprintf(fp, "M=D\n"); 
-
+    fprintf(fp, "@LCL\n"
+                "D=M\n"
+                "@R14\n"
+                "M=D\n" 
+                
     // R15 = retAddr = *(endframe - 5)
-    fprintf(fp, "@R14\n");
-    fprintf(fp, "D=M\n"); 
-    fprintf(fp, "@5\n");
-    fprintf(fp, "A=D-A\n");
-    fprintf(fp, "D=M\n"); 
-    fprintf(fp, "@R15\n");
-    fprintf(fp, "M=D\n");
-
+                "@R14\n" 
+                "D=M\n" 
+                "@5\n"
+                "A=D-A\n"
+                "D=M\n"
+                "@R15\n"
+                "M=D\n");
     // *ARG = pop()
     // you can substitute this block of code with pop_segment
     pop_constant(fp);
-    fprintf(fp, "@ARG\n");
-    fprintf(fp, "A=M\n");
-    fprintf(fp, "M=D\n");
+    fprintf(fp, "@ARG\n"
+                "A=M\n"
+                "M=D\n"
 
     // SP = ARG + 1
-    fprintf(fp, "@ARG\n");
-    fprintf(fp, "D=M+1\n");
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "M=D\n");
+                "@ARG\n"
+                "D=M+1\n"
+                "@SP\n"
+                "M=D\n"
 
     // THAT = *(endframe - 1)
-    fprintf(fp, "@R14\n");
-    fprintf(fp, "A=M-1\n"); 
-    fprintf(fp, "D=M\n");
-    fprintf(fp, "@THAT\n");
-    fprintf(fp, "M=D\n"); 
+                "@R14\n"
+                "A=M-1\n"
+                "D=M\n"
+                "@THAT\n"
+                "M=D\n" 
 
     // THIS = *(endframe - 2)
-    fprintf(fp, "@R14\n");
-    fprintf(fp, "D=M\n"); 
-    fprintf(fp, "@2\n");
-    fprintf(fp, "A=D-A\n");
-    fprintf(fp, "D=M\n");
-    fprintf(fp, "@THIS\n");
-    fprintf(fp, "M=D\n"); 
+                "@R14\n"
+                "D=M\n" 
+                "@2\n"
+                "A=D-A\n"
+                "D=M\n"
+                "@THIS\n"
+                "M=D\n"
 
     // ARG = *(endframe - 3)
-    fprintf(fp, "@R14\n");
-    fprintf(fp, "D=M\n"); 
-    fprintf(fp, "@3\n");
-    fprintf(fp, "A=D-A\n");
-    fprintf(fp, "D=M\n");
-    fprintf(fp, "@ARG\n");
-    fprintf(fp, "M=D\n"); 
+                "@R14\n"
+                "D=M\n"
+                "@3\n"
+                "A=D-A\n"
+                "D=M\n"
+                "@ARG\n"
+                "M=D\n" 
 
     // LCL = *(endframe - 4)
-    fprintf(fp, "@R14\n");
-    fprintf(fp, "D=M\n"); 
-    fprintf(fp, "@4\n");
-    fprintf(fp, "A=D-A\n");
-    fprintf(fp, "D=M\n");
-    fprintf(fp, "@LCL\n");
-    fprintf(fp, "M=D\n"); 
+                "@R14\n"
+                "D=M\n" 
+                "@4\n"
+                "A=D-A\n"
+                "D=M\n"
+                "@LCL\n"
+                "M=D\n" 
 
-    fprintf(fp, "@R15\n");
-    fprintf(fp, "A=M\n");
-    fprintf(fp, "0; JMP\n");
+                "@R15\n"
+                "A=M\n"
+                "0; JMP\n");
 }
 
 void boostrap(FILE *fp)
 {
-    fprintf(fp, "@256\n");
-    fprintf(fp, "D=A\n");
-    fprintf(fp, "@SP\n");
-    fprintf(fp, "M=D\n");
+    fprintf(fp, "@256\n"
+                "D=A\n"
+                "@SP\n"
+                "M=D\n");
     
     int t = 0;
     put_call(fp, "Sys.init", 0, "Sys.init", &t);
